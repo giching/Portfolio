@@ -2,9 +2,14 @@
   <nav class="nav_container">
     <h1 class="main_title">Chi Ching</h1>
     <ul class="menu_list">
-      <li>About Me</li>
-      <li>Design</li>
+      <li><a href="" class="menu_item">About Me</a></li>
+      <li><a href="" class="menu_item">Design</a></li>
     </ul>
+    <button class="menu_btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </nav>
 </template>
 
@@ -23,6 +28,40 @@
 .main_title{
     color: $primary-color;
     font-family: $font-family-display;
+    font-size: clamp(1.25rem,2vw,2.5rem);
+}
+.menu_list{
+  display: none;
+  align-items: center;
+  gap: clamp(0.5rem,1.2vw,1rem);
+    @include md{
+    display: flex;
+  }
+  .menu_item{
+    text-decoration: none;
+    color: #333;
+    transition: all .3s ease;
+    font-size: clamp(1rem,1.5vw,2rem);
+    &:hover{
+      color: $primary-color;
+    }
+  }
+}
+.menu_btn{
+  flex-direction: column;
+  gap: 0.25rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+    display: flex;
+  @include md{
+  display: none;
+  }
+  span{
+    width: 1.5rem;
+    height: 0.1rem;
+    background-color: #333;
+  }
 }
 
 </style>

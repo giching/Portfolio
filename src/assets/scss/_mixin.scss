@@ -1,0 +1,25 @@
+// ==========================================
+// SCSS Mixins
+// ==========================================
+
+$breakpoints: (
+    sm: 576px,
+    md: 768px,
+    lg: 1080px,
+    xl: 1280px,
+    xxl: 1400px) !default;
+
+// Respond to (min-width)
+@mixin respond-to($breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+        @content;
+    }
+
+}
+
+// Breakpoint shortcuts
+@mixin sm { @include respond-to(sm) { @content; } }
+@mixin md { @include respond-to(md) { @content; } }
+@mixin lg { @include respond-to(lg) { @content; } }
+@mixin xl { @include respond-to(xl) { @content; } }
+@mixin xxl { @include respond-to(xxl) { @content; } }

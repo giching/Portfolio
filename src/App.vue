@@ -13,7 +13,7 @@ function onTransitionComplete() {
 
 <template>
   <!-- 粒子跟隨效果 -->
-  <GlowCursor color="#e295dcff" />
+  <GlowCursor v-if="!showPageTwo" color="#e295dcff" />
   <Transition name="page-fade" mode="out-in">
     <LaptopScene
       v-if="!showPageTwo"
