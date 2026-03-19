@@ -5,9 +5,9 @@
     <canvas ref="canvas" class="webgl-canvas"></canvas>
     <div class="beige-overlay" ref="beigeOverlay"></div>
     <div class="scroll-down"><span class="scroll-line"></span> </div>
-    <img src="../assets/welcome/dec.svg" alt="dec_pic" class="dec1">
-    <img src="../assets/welcome/dec2.svg" alt="dec_pic" class="dec2">
-    <img src="../assets/welcome/dec3.svg" alt="dec_pic" class="dec3">
+    <img src="../assets/img/welcome/dec.svg" alt="dec_pic" class="dec1">
+    <img src="../assets/img/welcome/dec2.svg" alt="dec_pic" class="dec2">
+    <img src="../assets/img/welcome/dec3.svg" alt="dec_pic" class="dec3">
   </div>
 </template>
 

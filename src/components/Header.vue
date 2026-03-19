@@ -24,6 +24,8 @@
     align-items: center;
     padding: 1rem;
     border-bottom: 1px solid #bdbdbd;
+    position: sticky;
+    top: 0;
 }
 .main_title{
     color: $primary-color;
@@ -41,9 +43,11 @@
     text-decoration: none;
     color: #333;
     transition: all .3s ease;
-    font-size: clamp(1rem,1.5vw,2rem);
+    font-size: clamp(1rem,1.2vw,2rem);
+    display: inline-block;
     &:hover{
       color: $primary-color;
+      transform: scale(1.05);
     }
   }
 }

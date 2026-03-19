@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import LaptopScene from './view/LaptopScene.vue'
-import PageTwo from './view/Index.vue'
+import Index from './view/Index.vue'
 import GlowCursor from './view/GlowCursor.vue'
 
 const showPageTwo = ref(false)
@@ -12,14 +12,14 @@ function onTransitionComplete() {
 </script>
 
 <template>
-  <!-- 粒子跟隨效果 -->
+  <!-- 嗨!我是Chi Ching!這個網站外層是透過vibe code生成的，而內頁是由我自行完成!歡迎查看 -->
   <GlowCursor v-if="!showPageTwo" color="#e295dcff" />
   <Transition name="page-fade" mode="out-in">
     <LaptopScene
       v-if="!showPageTwo"
       @transition-complete="onTransitionComplete"
     />
-    <PageTwo v-else />
+    <Index v-else />
   </Transition>
 </template>
 
