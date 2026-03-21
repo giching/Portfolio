@@ -25,21 +25,13 @@
         </div>
       </div>
       <ul class="skill-box">
-    <li class="skill-item">
-      <img src="../assets/img/index/me.png"/>
-      <p class="skill-name">UIUX</p>
-      <p>intro</p>
-    </li>
-        <li class="skill-item">
-      <img src="../assets/img/index/me.png"/>
-      <p class="skill-name">UIUX</p>
-      <p>intro</p>
-    </li>
-        <li class="skill-item">
-      <img src="../assets/img/index/me.png"/>
-      <p class="skill-name">UIUX</p>
-      <p>intro</p>
-    </li>
+        <li v-for="(skill, index) in skills" :key="index" class="skill-item">
+          <div class="icon-img">
+            <img :src="skill.icon" :alt="skill.name"/>
+          </div>
+          <p class="skill-name">{{ skill.name }}</p>
+          <p class="skill-intro">{{ skill.intro }}</p>
+        </li>
       </ul>
     </div>
   </div>
@@ -48,6 +40,19 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import Header from '../components/Header.vue'
+
+import uiIcon from '../assets/img/index/ui-icon.svg'
+import graphicIcon from '../assets/img/index/graphic-icon.svg'
+import webIcon from '../assets/img/index/web-icon.svg'
+import motionIcon from '../assets/img/index/motion-icon.svg'
+
+// skill list
+const skills = [
+  { name: 'UIUX', intro: 'intro', icon: uiIcon },
+  { name: 'Graphic Design', intro: 'intro', icon: graphicIcon },
+  { name: 'Web Develop', intro: 'intro', icon: webIcon },
+  { name: 'Motion Graphic', intro: 'intro', icon: motionIcon },
+]
 
 const emit = defineEmits(['scroll-top', 'scroll-back'])
 const wrapper = ref(null)
@@ -168,8 +173,32 @@ onUnmounted(() => {
   }
 }
 .skill-box{
-  display:flex;
-  align-items:center;
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
   gap:2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding:2vw;
+  .skill-item{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    .icon-img{
+      width: calc(32 / 270 * 100%);
+      min-width: 1rem;
+      img{
+        width: 100%;
+      }
+    }
+    .skill-name{
+          font-size: clamp(1rem,1.5vw,2rem);
+    font-weight: 600;
+    color: $primary-color;
+    }
+      .skill-intro{
+    font-size: clamp(0.725rem,0.85vw,1.25rem);
+    color: #818181;
+  }
+  }
 }
 </style>
