@@ -5,7 +5,8 @@ import Index from './view/Index.vue'
 import GlowCursor from './view/GlowCursor.vue'
 
 const showIndex = ref(false)
-const indexFadingOut = ref(false) // Index 正在淡出中
+const indexFadingIn = ref(false)   // Index 正在淡入中
+const indexFadingOut = ref(false)  // Index 正在淡出中
 const locked = ref(false)
 const laptopSceneRef = ref(null)
 
@@ -13,8 +14,17 @@ function onScrollProgress(progress) {
   if (locked.value) return
 
   if (progress >= 0.95) {
+    // 先掛載但透明（fading-in class 讓初始 opacity = 0）
+    indexFadingIn.value = true
     showIndex.value = true
     locked.value = true
+
+    // 下一幀移除 fading-in，觸發 transition 淡入到 opacity: 1
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        indexFadingIn.value = false
+      })
+    })
   }
 }
 
@@ -47,7 +57,7 @@ function onScrollBack() {
   <div
     v-if="showIndex"
     class="index-layer"
-    :class="{ 'fading-out': indexFadingOut }"
+    :class="{ 'fading-in': indexFadingIn, 'fading-out': indexFadingOut }"
   >
     <Index @scroll-back="onScrollBack" />
   </div>
@@ -67,9 +77,14 @@ function onScrollBack() {
   transition: opacity 0.6s ease;
   overflow-y: auto;
 
+  &.fading-in {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   &.fading-out {
     opacity: 0;
-    pointer-events: none; // 淡出時禁止互動
+    pointer-events: none;
   }
 }
 </style>
