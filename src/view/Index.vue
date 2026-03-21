@@ -32,27 +32,33 @@
           <p class="skill-intro">{{ skill.intro }}</p>
         </li>
       </ul>
-      <div class="experience-box">
+      <div class="experience-box" ref="experienceBox">
         <h2 class="box-title">Experience</h2>
-        <ul class="experience-list">
-          <li v-for="(exp, index) in experiences" :key="index">
-            <h3 class="year">{{ exp.year }}</h3>
-            <p class="experience-name">{{ exp.company }}</p>
-            <p class="experienc-title">{{ exp.title }}</p>
-            <span class="experienc-content">{{ exp.content }}</span>
-            <ul v-if="exp.learnings && exp.learnings.length" class="learning-detail">
-              <li v-for="(learning, lIdx) in exp.learnings" :key="lIdx">{{ learning }}</li>
-            </ul>
-          </li>
-        </ul>
+        <div class="experience-list-wrapper">
+          <ul class="experience-list" ref="experienceList">
+            <li v-for="(exp, index) in experiences" :key="index">
+              <h3 class="year">{{ exp.year }}</h3>
+              <p class="experience-name">{{ exp.company }}</p>
+              <p class="experienc-title">{{ exp.title }}</p>
+              <span class="experienc-content">{{ exp.content }}</span>
+              <ul v-if="exp.learnings && exp.learnings.length" class="learning-detail">
+                <li v-for="(learning, lIdx) in exp.learnings" :key="lIdx">{{ learning }}</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, nextTick } from 'vue'
 import Header from '../components/Header.vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 import uiIcon from '../assets/img/index/ui-icon.svg'
 import graphicIcon from '../assets/img/index/graphic-icon.svg'
@@ -105,6 +111,9 @@ const experiences = [
 
 const emit = defineEmits(['scroll-top', 'scroll-back'])
 const wrapper = ref(null)
+const experienceBox = ref(null)
+const experienceList = ref(null)
+let ctx = null
 let emitted = false // 防止重複觸發
 
 // 累積向上滾動量，超過閾值才觸發返回（避免誤觸）
@@ -159,9 +168,36 @@ onMounted(() => {
   window.addEventListener('wheel', onWheel, { passive: true })
   window.addEventListener('touchstart', onTouchStart, { passive: true })
   window.addEventListener('touchmove', onTouchMove, { passive: true })
+
+  nextTick(() => {
+    ctx = gsap.context(() => {
+      const scrollerElement = getScrollParent() || window
+      
+      function getScrollAmount() {
+        if (!experienceList.value) return 0
+        const listWidth = experienceList.value.scrollWidth
+        return Math.max(0, listWidth - window.innerWidth + 300)
+      }
+
+      gsap.to(experienceList.value, {
+        x: () => -getScrollAmount(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: experienceBox.value,
+          scroller: scrollerElement,
+          start: "center center",
+          end: () => `+=${getScrollAmount()}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true
+        }
+      })
+    }, wrapper.value)
+  })
 })
 
 onUnmounted(() => {
+  if (ctx) ctx.revert()
   window.removeEventListener('wheel', onWheel)
   window.removeEventListener('touchstart', onTouchStart)
   window.removeEventListener('touchmove', onTouchMove)
@@ -265,10 +301,17 @@ onUnmounted(() => {
     font-size: clamp(2rem,4vw,4rem);
     font-family: $font-family-display;
     opacity: 0.7;
+    margin: 0 2rem;
+  }
+  .experience-list-wrapper {
+    flex: 1;
+    overflow: hidden;
   }
   .experience-list{
     display: flex;
     gap: 1rem;
+    width: max-content;
+    padding-right: 15vw;
     > li{
       min-width: 20rem;
       max-width: 40rem;
