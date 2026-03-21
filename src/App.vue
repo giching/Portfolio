@@ -48,8 +48,7 @@ function onScrollBack() {
 
 <template>
   <!-- 嗨!我是Chi Ching!這個網站外層是透過vibe code生成的，而內頁是由我自行完成!歡迎查看 -->
-  <GlowCursor v-if="!showIndex" color="#e295dcff" />
-  <!-- LaptopScene 永遠掛載，不用 v-show 隱藏，讓它在 Index 下方持續渲染 -->
+  <GlowCursor v-if="!showIndex" color="rgb(255, 225, 125)" />
   <LaptopScene
     ref="laptopSceneRef"
     @scroll-progress="onScrollProgress"
@@ -72,10 +71,11 @@ function onScrollBack() {
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 10;
+  z-index: 5;
   opacity: 1;
   transition: opacity 0.6s ease;
   overflow-y: auto;
+  overflow-x: hidden;
 
   &.fading-in {
     opacity: 0;

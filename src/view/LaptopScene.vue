@@ -43,6 +43,7 @@ let lottieAnim = null // 儲存 Lottie 動畫實例
 
 // 滾動狀態
 let scrollProgress = 0
+let isAutoScrolling = false // 是否正在自動滾動中
 
 // 拖曳控制
 const dragControl = {
@@ -315,12 +316,28 @@ function updateScreenText(text) {
   screenTexture.needsUpdate = true
 }
 
+// 自動平滑滾到底部（zoom in 一氣呵成）
+function autoScrollToBottom() {
+  if (!scrollContainer.value || isAutoScrolling) return
+  isAutoScrolling = true
+  const maxScroll = scrollContainer.value.scrollHeight - scrollContainer.value.clientHeight
+  gsap.to(scrollContainer.value, {
+    scrollTop: maxScroll,
+    duration: 1.7,
+    ease: 'power2.inOut',
+    onComplete() {
+      isAutoScrolling = false
+    },
+  })
+}
+
 // 平滑回捲到頂部，完成後呼叫 callback
 function scrollBack(onComplete) {
   if (!scrollContainer.value) return
+  isAutoScrolling = false
   gsap.to(scrollContainer.value, {
     scrollTop: 0,
-    duration: 1.2,
+    duration: 1.3,
     ease: 'power2.inOut',
     onComplete,
   })
@@ -520,10 +537,18 @@ function setupDragRotation() {
   window.addEventListener('touchend', onTouchEnd)
   window.addEventListener('touchmove', onTouchMove, { passive: false })
   
-  // 轉發滾輪事件到滾動容器（因為 canvas 會攔截 wheel 事件）
+  // 偵測滾輪：往下滾時自動 tween 到底部（一氣呵成的 zoom in）
   canvasEl.addEventListener('wheel', (event) => {
     event.preventDefault()
-    scrollContainer.value.scrollTop += event.deltaY
+    if (isAutoScrolling) return
+
+    if (event.deltaY > 0) {
+      // 往下滾 → 自動飛進螢幕
+      autoScrollToBottom()
+    } else {
+      // 往上滾 → 正常回捲
+      scrollContainer.value.scrollTop += event.deltaY
+    }
   }, { passive: false })
   
   // 設置初始游標
@@ -661,7 +686,8 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 .scroll-container {
   width: 100vw;
-  height: 100vh;
+  height:100%;
+  min-height: 100vh;
   overflow-y: auto;
   overflow-x: hidden;
   position: relative;
@@ -710,7 +736,7 @@ onUnmounted(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: #f5f0e1;
+  background-color: #ffffff;
   opacity: 0;
   pointer-events: none;
   z-index: 2;
@@ -752,8 +778,8 @@ onUnmounted(() => {
     }
   }
   .dec1,.dec2,.dec3{
-    position: absolute;
-    z-index: 1;
+    position: fixed;
+    z-index: 0;
   }
   .dec1{
     top: -15%;
