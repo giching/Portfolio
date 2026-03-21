@@ -23,9 +23,12 @@
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
-    border-bottom: 1px solid #bdbdbd;
+    // border-bottom: 1px solid #bdbdbd;
     position: sticky;
     top: 0;
+    background-color: #ffffff9c;
+    backdrop-filter: blur(0.5rem);
+    z-index: 5;
 }
 .main_title{
     color: $primary-color;

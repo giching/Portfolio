@@ -7,18 +7,17 @@
           <h2 class="main-title">I'm Chi Ching<br> UI/UX Designer</h2>
           <p class="intro">我是一名 UI/UX 網頁設計師。我最核心的專長在於視覺轉譯（Visual Translation）——我擅長將複雜的原始圖形、數據與抽象概念，轉化為直覺且符合使用者心智模型的介面。
   在過去的專案中，我不只是『畫圖』，而是透過分析使用者行為，將視覺元素重新架構，轉化為流暢的導覽路徑。我深信好的設計應該是隱形的，目標是讓使用者在與精美圖形互動的同時，能毫無阻礙地完成任務。</p>
-  <button type="button" class="CTA-btn">Contact Me</button>
-  <ul class="stats-list">
-    <li class="stats-item">
-      <p class="num">5+</p>
-      <p class="item-name">Web Projects</p>
-    </li>
-    <li class="stats-item">
-      <p class="num">5+</p>
-      <p class="item-name">Web Accessibility</p>
-    </li>
-  </ul>
-  
+          <button type="button" class="CTA-btn">Contact Me</button>
+          <ul class="stats-list">
+            <li class="stats-item">
+              <p class="num">5+</p>
+              <p class="item-name">Web Projects</p>
+            </li>
+            <li class="stats-item">
+              <p class="num">5+</p>
+              <p class="item-name">Web Accessibility</p>
+            </li>
+          </ul>
         </div>
         <div class="r-img">
           <img src="../assets/img/index/me.png" alt="">
@@ -33,6 +32,20 @@
           <p class="skill-intro">{{ skill.intro }}</p>
         </li>
       </ul>
+      <div class="experience-box">
+        <h2 class="box-title">Experience</h2>
+        <ul class="experience-list">
+          <li v-for="(exp, index) in experiences" :key="index">
+            <h3 class="year">{{ exp.year }}</h3>
+            <p class="experience-name">{{ exp.company }}</p>
+            <p class="experienc-title">{{ exp.title }}</p>
+            <span class="experienc-content">{{ exp.content }}</span>
+            <ul v-if="exp.learnings && exp.learnings.length" class="learning-detail">
+              <li v-for="(learning, lIdx) in exp.learnings" :key="lIdx">{{ learning }}</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
@@ -48,10 +61,46 @@ import motionIcon from '../assets/img/index/motion-icon.svg'
 
 // skill list
 const skills = [
-  { name: 'UIUX', intro: 'intro', icon: uiIcon },
-  { name: 'Graphic Design', intro: 'intro', icon: graphicIcon },
-  { name: 'Web Develop', intro: 'intro', icon: webIcon },
-  { name: 'Motion Graphic', intro: 'intro', icon: motionIcon },
+  { name: 'UIUX', intro: '專注於直覺式的介面設計與使用者路徑優化，透過 Responsive Web Design (RWD) 確保在各種裝置上都能提供一致且流暢的數位體驗。', icon: uiIcon },
+  { name: 'Graphic Design', intro: '具備深厚的視覺傳達能力，擅長品牌視覺識別、插畫繪製與排版設計，能精準捕捉品牌核心並轉化為具吸引力的視覺語言。', icon: graphicIcon },
+  { name: 'Web Develop', intro: '具備前端開發思維，熟悉 React、Vue 等框架，能跨越設計與開發的溝通鴻溝，確保設計稿 100% 完美落地還原。', icon: webIcon },
+  { name: 'Motion Graphic', intro: '擅長透過動態說故事，將複雜的資訊視覺化。藉由流暢的轉場與動畫細節，提升產品的沉浸感與操作回饋。', icon: motionIcon },
+]
+
+// experience list
+const experiences = [
+  {
+    year: '2023.07',
+    company: '鼎新電腦',
+    title: '服務顧問師',
+    content: '擔任企業客戶與系統開發端的關鍵橋樑，主導ERP系統的售後諮詢與問題排除。透過深入的客情訪談，精確診斷客戶在操作流程中的痛點，並提供系統化的解決方案，確保企業營運流程與數位工具完美接軌。',
+    learnings: [
+      '擅長傾聽使用者痛點，將客戶非技術性的描述，精準轉譯為開發團隊可理解的邏輯需求與功能規格。',
+      '具備在高複雜度 ERP 架構下定位問題的能力，建立起嚴謹的「輸入、處理、輸出」系統化設計思維。',
+      '第一線觀察不同數位程度用戶的操作行為，深刻理解「好用的介面」如何大幅降低企業的教育訓練成本。',
+    ]
+  },
+  {
+    year: '2023.12',
+    company: '產業新尖兵-前端工程師培訓',
+    title: '受訓學員',
+    content: '完成為期半年的全職技術實戰開發訓練，從零開始構建具備前後端串接功能的 Web App。在團隊專案中擔任核心前端開發並兼任 UI 設計，致力於產出高品質、高效能且符合 RWD 響應式規範的網頁產品。',
+        learnings: [
+      '現代前端框架實作：精通 React/Vue 開發邏輯，能自主實作複雜組件並與 API 進行非同步資料串接。',
+    '設計與開發的完美轉譯：運用 SCSS 與 CSS 模組化技術，100% 還原設計稿細節，並確保代碼的維護性。',
+    '互動視覺技術 (Three.js)：探索 3D 網頁技術，將動態視覺與 WebGL 結合，提升網頁的沉浸式體驗。',
+    'Git 團隊協作與工程思維：熟悉 Gitflow 工作流，能與工程團隊高效協作，並具備評估設計方案技術可行性的能力。',
+    ]
+  },
+    {
+    year: '2024.06',
+    company: '全誼/新誼資訊',
+    title: 'UIUX網頁設計師',
+    content: '主要負責為客戶提供網頁設計服務，從理解客戶需求出發，進行市場調研與競品分析，確立設計方向。在設計執行階段，我負責 Wireframe 構思、視覺風格定位、高保真 UI 設計及互動動態設計，並產出完整的設計交付文件。同時，我需與前端工程師緊密協作，確保設計稿能精準落地，並參與後續的品質驗收與優化調整，確保最終產品符合設計初衷與使用者期望。',
+        learnings: [
+      '維護Design System與元件庫',,
+    ]
+  }
 ]
 
 const emit = defineEmits(['scroll-top', 'scroll-back'])
@@ -149,8 +198,9 @@ onUnmounted(() => {
   .intro{
     font-size: clamp(1rem,1vw,2rem);
     font-weight: 400;
-    color: #595959;
+    color: #333;
     line-height: 150%;
+    padding-bottom: 1rem;
   }
 }
 .stats-list{
@@ -176,13 +226,14 @@ onUnmounted(() => {
   display:grid;
   grid-template-columns: repeat(4,1fr);
   gap:2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding:2vw;
+  // max-width: 1200px;
+  // margin: 0 auto;
+  padding:1.5rem 8vw;
   .skill-item{
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    width: 100%;
     .icon-img{
       width: calc(32 / 270 * 100%);
       min-width: 1rem;
@@ -196,9 +247,70 @@ onUnmounted(() => {
     color: $primary-color;
     }
       .skill-intro{
-    font-size: clamp(0.725rem,0.85vw,1.25rem);
-    color: #818181;
+    font-size: clamp(0.85rem,1vw,1.25rem);
+    line-height: 150%;
+    color: #333;
   }
+  }
+}
+.experience-box{
+  background-color: $primary-color;
+  color: #fff;
+  display: flex;
+  gap: 0.5rem;
+  padding: 2rem 0;
+  .box-title{
+    vertical-align: middle;
+    writing-mode: vertical-rl;
+    font-size: clamp(2rem,4vw,4rem);
+    font-family: $font-family-display;
+    opacity: 0.7;
+  }
+  .experience-list{
+    display: flex;
+    gap: 1rem;
+    > li{
+      min-width: 20rem;
+      max-width: 40rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .year{
+      font-size: clamp(1.25rem,1.8vw,2.5rem);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      &::after{
+        content: '';
+        display: inline-block;
+        width: 100%;
+        height: 1px;
+        background-color: #fff;
+      }
+    }
+    .experience-name{
+      font-size: clamp(0.85rem,1.2vw,1.5rem);
+      font-weight: 300;
+    }
+    .experienc-title{
+      font-size: clamp(1rem,1.5vw,2rem);
+      font-weight: 600;
+      letter-spacing: 10%;
+    }
+    .experienc-content{
+      font-size: clamp(0.725rem,1vw,1.25rem);
+      line-height: 150%;
+    }
+    .learning-detail{
+      font-size: clamp(0.725rem,1vw,1.25rem);
+      line-height: 120%;
+      list-style:disc;
+      padding-left: 1.5rem;
+      li {
+        display: list-item;
+      }
+    }
   }
 }
 </style>
