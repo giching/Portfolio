@@ -1,6 +1,6 @@
 <template>
-  <div class="wrapper">
-    <Header />
+  <div class="wrapper" ref="wrapper">
+    <Header @scroll-top="$emit('scroll-top')" />
     <div class="content-wrapper">
       <div class="section-box">
         <div class="intro-box">
@@ -26,8 +26,19 @@
       </div>
       <ul class="skill-box">
     <li class="skill-item">
-      <p class="num">5+</p>
-      <p class="skill-name">Web Projects</p>
+      <img src="../assets/img/index/me.png"/>
+      <p class="skill-name">UIUX</p>
+      <p>intro</p>
+    </li>
+        <li class="skill-item">
+      <img src="../assets/img/index/me.png"/>
+      <p class="skill-name">UIUX</p>
+      <p>intro</p>
+    </li>
+        <li class="skill-item">
+      <img src="../assets/img/index/me.png"/>
+      <p class="skill-name">UIUX</p>
+      <p>intro</p>
     </li>
       </ul>
     </div>
@@ -35,7 +46,72 @@
 </template>
 
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
 import Header from '../components/Header.vue'
+
+const emit = defineEmits(['scroll-top', 'scroll-back'])
+const wrapper = ref(null)
+let emitted = false // 防止重複觸發
+
+// 累積向上滾動量，超過閾值才觸發返回（避免誤觸）
+let upScrollAccum = 0
+const UP_SCROLL_THRESHOLD = 100
+
+// 取得滾動容器（Index 被包在 .index-layer 裡，滾動在父層）
+function getScrollParent() {
+  return wrapper.value?.closest('.index-layer') || wrapper.value?.parentElement
+}
+
+function onWheel(e) {
+  if (emitted) return
+  const scrollEl = getScrollParent()
+  const scrollTop = scrollEl ? scrollEl.scrollTop : window.scrollY
+
+  if (scrollTop <= 0 && e.deltaY < 0) {
+    upScrollAccum += Math.abs(e.deltaY)
+    if (upScrollAccum >= UP_SCROLL_THRESHOLD) {
+      upScrollAccum = 0
+      emitted = true
+      emit('scroll-back')
+    }
+  } else {
+    upScrollAccum = 0
+  }
+}
+
+// 觸控支援
+let touchStartY = 0
+
+function onTouchStart(e) {
+  touchStartY = e.touches[0].clientY
+}
+
+function onTouchMove(e) {
+  if (emitted) return
+  const scrollEl = getScrollParent()
+  const scrollTop = scrollEl ? scrollEl.scrollTop : window.scrollY
+
+  if (scrollTop <= 0) {
+    const deltaY = e.touches[0].clientY - touchStartY
+    if (deltaY > 80) {
+      emitted = true
+      emit('scroll-back')
+    }
+  }
+}
+
+onMounted(() => {
+  emitted = false
+  window.addEventListener('wheel', onWheel, { passive: true })
+  window.addEventListener('touchstart', onTouchStart, { passive: true })
+  window.addEventListener('touchmove', onTouchMove, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('wheel', onWheel)
+  window.removeEventListener('touchstart', onTouchStart)
+  window.removeEventListener('touchmove', onTouchMove)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -90,5 +166,10 @@ import Header from '../components/Header.vue'
     font-size: clamp(0.725rem,0.85vw,1.25rem);
     color: #818181;
   }
+}
+.skill-box{
+  display:flex;
+  align-items:center;
+  gap:2rem;
 }
 </style>

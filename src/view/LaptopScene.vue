@@ -28,8 +28,7 @@ import welcomeAnimation from '../assets/welcome.json'
 gsap.registerPlugin(ScrollTrigger)
 
 // Emits
-const emit = defineEmits(['transition-complete'])
-let hasEmittedTransition = false
+const emit = defineEmits(['scroll-progress'])
 
 // Refs
 const canvas = ref(null)
@@ -316,8 +315,19 @@ function updateScreenText(text) {
   screenTexture.needsUpdate = true
 }
 
-// 導出更新函數供外部使用
-defineExpose({ updateScreenText })
+// 平滑回捲到頂部，完成後呼叫 callback
+function scrollBack(onComplete) {
+  if (!scrollContainer.value) return
+  gsap.to(scrollContainer.value, {
+    scrollTop: 0,
+    duration: 1.2,
+    ease: 'power2.inOut',
+    onComplete,
+  })
+}
+
+// 導出函數供外部使用
+defineExpose({ updateScreenText, scrollBack })
 
 // 舊的更新函數（保留相容性）
 function updateScreenTextLegacy(text) {
@@ -443,13 +453,10 @@ function updateScene(progress) {
     if (beigeOverlay.value) {
       const overlayProgress = Math.max(0, (zoomProgress - 0.7) / 0.3)
       beigeOverlay.value.style.opacity = overlayProgress
-
-      // 當遮罩完全不透明時，通知父元件過渡完成
-      if (overlayProgress >= 1 && !hasEmittedTransition) {
-        hasEmittedTransition = true
-        emit('transition-complete')
-      }
     }
+
+    // 持續通知父元件滾動進度
+    emit('scroll-progress', progress)
   } else {
     camera.position.z = 6
     camera.position.y = 2
@@ -458,6 +465,8 @@ function updateScene(progress) {
     if (beigeOverlay.value) {
       beigeOverlay.value.style.opacity = 0
     }
+
+    emit('scroll-progress', progress)
   }
 }
 
@@ -660,7 +669,7 @@ onUnmounted(() => {
 }
 
 .scroll-content {
-  height: 160vh;
+  height: 140vh;
   width: 100%;
   pointer-events: none;
 }
