@@ -309,7 +309,7 @@ onUnmounted(() => {
   }
   .experience-list{
     display: flex;
-    gap: 1rem;
+    gap: 2rem;
     width: max-content;
     padding-right: 15vw;
     > li{
