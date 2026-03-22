@@ -24,7 +24,7 @@
     align-items: center;
     padding: 1rem;
     // border-bottom: 1px solid #bdbdbd;
-    position: sticky;
+    position: fixed;
     top: 0;
     background-color: #ffffff9c;
     backdrop-filter: blur(0.5rem);

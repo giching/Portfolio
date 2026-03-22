@@ -1,7 +1,7 @@
 <template>
   <div class="wrapper" ref="wrapper">
     <Header @scroll-top="$emit('scroll-top')" />
-    <div class="content-wrapper">
+    <div class="content-wrapper" ref="contentWrapper">
       <div class="section-box">
         <div class="intro-box">
           <h2 class="main-title">I'm Chi Ching<br> UI/UX Designer</h2>
@@ -47,6 +47,9 @@
             </li>
           </ul>
         </div>
+      </div>
+      <div class="showcase">
+
       </div>
     </div>
   </div>
@@ -111,6 +114,7 @@ const experiences = [
 
 const emit = defineEmits(['scroll-top', 'scroll-back'])
 const wrapper = ref(null)
+const contentWrapper = ref(null)
 const experienceBox = ref(null)
 const experienceList = ref(null)
 let ctx = null
@@ -176,7 +180,7 @@ onMounted(() => {
       function getScrollAmount() {
         if (!experienceList.value) return 0
         const listWidth = experienceList.value.scrollWidth
-        return Math.max(0, listWidth - window.innerWidth + 300)
+        return Math.max(0, listWidth - window.innerWidth)
       }
 
       gsap.to(experienceList.value, {
@@ -185,10 +189,10 @@ onMounted(() => {
         scrollTrigger: {
           trigger: experienceBox.value,
           scroller: scrollerElement,
-          start: "center center",
+          start: "bottom center",
           end: () => `+=${getScrollAmount()}`,
-          pin: true,
-          scrub: 1,
+          pin: contentWrapper.value,
+          scrub: 2,
           invalidateOnRefresh: true
         }
       })
@@ -209,6 +213,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-top: 8vh;
   .r-img{
     width: 548/1280 * 100%;
     transform: translateX(15%);
@@ -294,7 +299,7 @@ onUnmounted(() => {
   color: #fff;
   display: flex;
   gap: 0.5rem;
-  padding: 2rem 0;
+  padding:3rem 0;
   .box-title{
     vertical-align: middle;
     writing-mode: vertical-rl;
@@ -355,5 +360,11 @@ onUnmounted(() => {
       }
     }
   }
+
 }
+  .showcase{
+    height:50vh;
+    width: 100%;
+    background-color:#818181 ;
+  }
 </style>
