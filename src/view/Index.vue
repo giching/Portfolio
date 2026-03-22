@@ -49,7 +49,23 @@
         </div>
       </div>
       <div class="showcase">
-
+        <div class="carousel-container">
+          <div class="carousel-ring" ref="carouselRing">
+            <div v-for="(img, i) in showcaseImages" :key="i" class="carousel-img"></div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev" @click="prevSlide" aria-label="Previous">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="carousel-btn pause" @click="togglePause" :aria-label="isPaused ? 'Play' : 'Pause'">
+            <svg v-if="!isPaused" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          </button>
+          <button class="carousel-btn next" @click="nextSlide" aria-label="Next">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -63,6 +79,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+import meImg from '../assets/img/index/me.png'
+import test01 from '../assets/img/index/test01.jpg'
+import test02 from '../assets/img/index/test02.jpg'
 import uiIcon from '../assets/img/index/ui-icon.svg'
 import graphicIcon from '../assets/img/index/graphic-icon.svg'
 import webIcon from '../assets/img/index/web-icon.svg'
@@ -112,13 +131,126 @@ const experiences = [
   }
 ]
 
+const showcaseImages = [meImg, test01,test02, meImg, test01, meImg, test02, test01,]
+const CAROUSEL_COUNT = showcaseImages.length
+const CAROUSEL_ANGLE = 360 / CAROUSEL_COUNT
+const CAROUSEL_GAP = 40 // 圖片之間的間距 (px)
+
+function getCarouselRadius() {
+  if (!carouselRing.value) return 400
+  const container = carouselRing.value.parentElement
+  const itemWidth = container ? container.offsetWidth : 300
+  return Math.round((itemWidth + CAROUSEL_GAP) / (2.1 * Math.sin(Math.PI / CAROUSEL_COUNT)))
+}
+
 const emit = defineEmits(['scroll-top', 'scroll-back'])
 const wrapper = ref(null)
 const contentWrapper = ref(null)
 const experienceBox = ref(null)
 const experienceList = ref(null)
+const carouselRing = ref(null)
+const isPaused = ref(false)
+
 let ctx = null
 let emitted = false // 防止重複觸發
+
+// 3D Carousel
+let autoRotateTween = null
+let currentAngle = 180
+
+function getBgPos(i) {
+  const ringRotation = gsap.getProperty(carouselRing.value, 'rotationY')
+  return (100 - gsap.utils.wrap(0, 360, ringRotation - 180 - i * CAROUSEL_ANGLE) / 360 * 500) + 'px 0px'
+}
+
+function updateBgPositions() {
+  if (!carouselRing.value) return
+  gsap.set(carouselRing.value.querySelectorAll('.carousel-img'), {
+    backgroundPosition: (i) => getBgPos(i)
+  })
+}
+
+function rotateTo(angle) {
+  if (!carouselRing.value) return
+  currentAngle = angle
+  gsap.to(carouselRing.value, {
+    rotationY: angle,
+    duration: 0.8,
+    ease: 'power2.inOut',
+    onUpdate: updateBgPositions,
+    onComplete: startAutoRotate
+  })
+}
+
+function snapAngle(angle) {
+  return Math.round(angle / CAROUSEL_ANGLE) * CAROUSEL_ANGLE
+}
+
+function nextSlide() {
+  stopAutoRotate()
+  rotateTo(snapAngle(currentAngle) - CAROUSEL_ANGLE)
+}
+
+function prevSlide() {
+  stopAutoRotate()
+  rotateTo(snapAngle(currentAngle) + CAROUSEL_ANGLE)
+}
+
+function togglePause() {
+  isPaused.value = !isPaused.value
+  if (isPaused.value) {
+    stopAutoRotate()
+  } else {
+    startAutoRotate()
+  }
+}
+
+function startAutoRotate() {
+  stopAutoRotate()
+  autoRotateTween = gsap.to(carouselRing.value, {
+    rotationY: '-=360',
+    duration: 120,
+    ease: 'none',
+    repeat: -1,
+    onUpdate: () => {
+      currentAngle = gsap.getProperty(carouselRing.value, 'rotationY')
+      updateBgPositions()
+    }
+  })
+}
+
+function stopAutoRotate() {
+  if (autoRotateTween) {
+    autoRotateTween.kill()
+    autoRotateTween = null
+    currentAngle = gsap.getProperty(carouselRing.value, 'rotationY')
+  }
+}
+
+function initCarousel() {
+  if (!carouselRing.value) return
+  const imgs = carouselRing.value.querySelectorAll('.carousel-img')
+
+  gsap.timeline()
+    .set(carouselRing.value, { rotationY: 180 })
+    .set(imgs, {
+      rotateY: (i) => i * -CAROUSEL_ANGLE,
+      transformOrigin: `50% 50% ${getCarouselRadius()}px`,
+      z: -getCarouselRadius(),
+      backgroundImage: (i) => `url(${showcaseImages[i]})`,
+      backgroundPosition: (i) => getBgPos(i),
+      backgroundSize: 'cover',
+      backfaceVisibility: 'hidden'
+    })
+    .from(imgs, {
+      duration: 1.5,
+      y: 200,
+      opacity: 0,
+      stagger: 0.1,
+      ease: 'expo',
+      onComplete: startAutoRotate
+    })
+}
 
 // 累積向上滾動量，超過閾值才觸發返回（避免誤觸）
 let upScrollAccum = 0
@@ -173,6 +305,9 @@ onMounted(() => {
   window.addEventListener('touchstart', onTouchStart, { passive: true })
   window.addEventListener('touchmove', onTouchMove, { passive: true })
 
+  // Carousel init
+  initCarousel()
+
   nextTick(() => {
     ctx = gsap.context(() => {
       const scrollerElement = getScrollParent() || window
@@ -205,6 +340,8 @@ onUnmounted(() => {
   window.removeEventListener('wheel', onWheel)
   window.removeEventListener('touchstart', onTouchStart)
   window.removeEventListener('touchmove', onTouchMove)
+
+  stopAutoRotate()
 })
 </script>
 
@@ -362,9 +499,67 @@ onUnmounted(() => {
   }
 
 }
-  .showcase{
-    height:50vh;
+  .showcase {
+    height: 80vh;
     width: 100%;
-    background-color:#818181 ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    overflow: hidden;
+    user-select: none;
+    background-color: $primary-color;
+  }
+
+  .carousel-controls {
+    display: flex;
+    gap: 1.5rem;
+    z-index: 1;
+  }
+
+  .carousel-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid $primary-color;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, color 0.3s;
+
+    &:hover {
+      background: $primary-color;
+      color: #fff;
+    }
+  }
+
+  .carousel-container {
+    perspective: 1500px;
+    width: 50%;
+    height: 60%;
+    position: relative;
+    @include md{
+      width:calc(1200 / 1920 * 100%);
+      height: 100%
+    }
+  }
+
+  .carousel-ring {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+
+  .carousel-img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 12px;
+    background-color: #fff;
   }
 </style>
