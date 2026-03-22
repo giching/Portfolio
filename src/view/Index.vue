@@ -315,7 +315,7 @@ onMounted(() => {
       function getScrollAmount() {
         if (!experienceList.value) return 0
         const listWidth = experienceList.value.scrollWidth
-        return Math.max(0, listWidth - window.innerWidth)
+        return Math.max(0, listWidth - window.innerWidth + 300)
       }
 
       gsap.to(experienceList.value, {
@@ -500,7 +500,8 @@ onUnmounted(() => {
 
 }
   .showcase {
-    height: 80vh;
+    max-height: 100vh;
+    height:100%;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -544,7 +545,7 @@ onUnmounted(() => {
     position: relative;
     @include md{
       width:calc(1200 / 1920 * 100%);
-      height: 100%
+      height:calc(1080 / 1920 * 100%);
     }
   }
 
