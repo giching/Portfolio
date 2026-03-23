@@ -1,7 +1,7 @@
 <template>
   <div class="wrapper" ref="wrapper">
     <Header @scroll-top="$emit('scroll-top')" />
-    <div class="content-wrapper" ref="contentWrapper">
+    <main class="content-wrapper" ref="contentWrapper">
       <div class="section-box">
         <div class="intro-box">
           <h2 class="main-title">I'm Chi Ching<br> UI/UX Designer</h2>
@@ -66,8 +66,11 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
           </button>
         </div>
-      </div>
-    </div>
+          <button type="button" class="go-design-btn">View More</button>
+          <img src="../assets/img/index/big_dec.svg" alt="" class="dec-img dec1">
+          <img src="../assets/img/index/outline_big_dec.svg" alt="" class="dec-img dec2">
+        </div>
+    </main>
   </div>
 </template>
 
@@ -178,7 +181,11 @@ function rotateTo(angle) {
     duration: 0.8,
     ease: 'power2.inOut',
     onUpdate: updateBgPositions,
-    onComplete: startAutoRotate
+    onComplete: () => {
+      if (!isPaused.value) {
+        startAutoRotate()
+      }
+    }
   })
 }
 
@@ -500,8 +507,8 @@ onUnmounted(() => {
 
 }
   .showcase {
-    max-height: 100vh;
-    height:100%;
+    // max-height: 100vh;
+    height:90vh;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -511,6 +518,7 @@ onUnmounted(() => {
     overflow: hidden;
     user-select: none;
     background-color: $primary-color;
+    position: relative;
   }
 
   .carousel-controls {
@@ -543,6 +551,7 @@ onUnmounted(() => {
     width: 50%;
     height: 60%;
     position: relative;
+    z-index: 3;
     @include md{
       width:calc(1200 / 1920 * 100%);
       height:calc(1080 / 1920 * 100%);
@@ -563,4 +572,36 @@ onUnmounted(() => {
     border-radius: 12px;
     background-color: #fff;
   }
+  .go-design-btn{
+    border-radius: 999rem;
+    background-color: #33333386;
+    color: #fff;
+    border: 0;
+    padding: 0.725rem 2rem;
+    font-size: clamp(0.725rem,1vw,1.25rem);
+    transition: all 0.2s ease;
+    z-index: 5;
+    cursor: pointer;
+    &:hover{
+      transform: scale(1.05);
+    }
+  }
+  .dec1{
+bottom: -40%;
+  animation: dec-rotate 240s linear infinite;
+  transform-origin: center center;
+  }
+    .dec2{
+    bottom: -50%;
+      animation: dec-rotate2 240s linear infinite;
+  transform-origin: center center;
+  }
+@keyframes dec-rotate {
+  from { rotate: 360deg; }
+  to { rotate: 0deg; }
+}
+@keyframes dec-rotate2 {
+  from { rotate: 00deg; }
+  to { rotate: 360deg; }
+}
 </style>
