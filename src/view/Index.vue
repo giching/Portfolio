@@ -5,8 +5,8 @@
       <div class="section-box">
         <div class="intro-box">
           <h2 class="main-title">I'm Chi Ching<br> UI/UX Designer</h2>
-          <p class="intro">我是一名 UI/UX 網頁設計師。我最核心的專長在於視覺轉譯（Visual Translation）——我擅長將複雜的原始圖形、數據與抽象概念，轉化為直覺且符合使用者心智模型的介面。
-  在過去的專案中，我不只是『畫圖』，而是透過分析使用者行為，將視覺元素重新架構，轉化為流暢的導覽路徑。我深信好的設計應該是隱形的，目標是讓使用者在與精美圖形互動的同時，能毫無阻礙地完成任務。</p>
+          <p class="intro">擁有 5 年產品設計底子，並具備前端實作經驗的 UI/UX 設計師。我專精於從使用者介面設計到前端技術實作的全流程開發，擅長運用 Figma 結合 Design System 建構具備高度一致性與系統化的介面。<br>憑藉對 HTML/CSS 的掌握，我能實現精準切版並確保完好的響應式體驗。從技術底層與研發團隊高效協作，消除溝通隔閡，並極大化還原設計細節。<br>
+在 B2B 複雜系統邏輯領域擁有深厚實戰經驗，曾參與多項專案成功取得 AA 級無障礙網站標章。我致力於在UIUX領域深耕，將腦海的藍圖化為現實。</p>
           <button type="button" class="CTA-btn">Contact Me</button>
           <ul class="stats-list">
             <li class="stats-item">
@@ -16,6 +16,10 @@
             <li class="stats-item">
               <p class="num">5+</p>
               <p class="item-name">Web Accessibility</p>
+            </li>
+            <li class="stats-item">
+              <p class="num">10+</p>
+              <p class="item-name">App Projects</p>
             </li>
           </ul>
         </div>
@@ -92,46 +96,52 @@ import motionIcon from '../assets/img/index/motion-icon.svg'
 
 // skill list
 const skills = [
-  { name: 'UIUX', intro: '專注於直覺式的介面設計與使用者路徑優化，透過 Responsive Web Design (RWD) 確保在各種裝置上都能提供一致且流暢的數位體驗。', icon: uiIcon },
-  { name: 'Graphic Design', intro: '具備深厚的視覺傳達能力，擅長品牌視覺識別、插畫繪製與排版設計，能精準捕捉品牌核心並轉化為具吸引力的視覺語言。', icon: graphicIcon },
-  { name: 'Web Develop', intro: '具備前端開發思維，熟悉 React、Vue 等框架，能跨越設計與開發的溝通鴻溝，確保設計稿 100% 完美落地還原。', icon: webIcon },
-  { name: 'Motion Graphic', intro: '擅長透過動態說故事，將複雜的資訊視覺化。藉由流暢的轉場與動畫細節，提升產品的沉浸感與操作回饋。', icon: motionIcon },
+  { name: 'UIUX', intro: '運用 Figma 進行 Web (RWD) 與 Mobile App 介面設計；建立並維護公司元件庫（Design System），透過 Auto Layout 及 Variants 建立高度彈性的組件，有效統一跨產品視覺規範並大幅提升開發協作效率。', icon: uiIcon },
+  { name: 'Graphic Design', intro: '精通 Illustrator 與 Photoshop，具備視覺設計實績，涵蓋數位素材（如 Banner）、卡證設計及各類實體宣傳品製作。了解印前作業流程，能獨立與印刷廠對接協作，確保色彩精準度與最終成品品質。', icon: graphicIcon },
+  { name: 'Web Develop', intro: '具備手動切版實務經驗，能獨立完成多樣化的網頁版面開發。熟練運用 SCSS 進行樣式管理，透過變數與模組化架構提升程式碼的可維護性。專精於 RWD 響應式開發，確保產品在不同裝置下皆能擁有一致且完美的視覺呈現。', icon: webIcon },
+  { name: 'Motion Graphic', intro: '擅長運用 After Effects 製作數位動態視覺，包含產品宣傳影片與系統操作演示。同時了解 Lottie 動畫技術，能產出輕量化且不失真的網頁動畫，提升介面的互動趣味性，創造更流暢的使用者體驗。', icon: motionIcon },
 ]
 
 // experience list
 const experiences = [
+      {
+    year: '2024.06',
+    company: '全誼/新誼資訊',
+    title: 'UIUX網頁設計師',
+    content: '負責從介面設計、交互原型到前端切版的全流程實作。初期使用 Adobe XD 與 Zeplin 優化開發協作流程，後期全面導入 Figma 進行元件化設計，有效整合網頁端與 App 端研發需求。運用 HTML/CSS 搭配 Angular 框架將設計稿轉換為程式碼。除此之外，平面設計與多媒體製作也在工作範圍內，主要是 DM、海報等行銷宣傳物設計，並獨立對接印刷廠商進行校色與材質發包，確保成品品質。在動畫方面，經常製作 2D 平面教學與宣傳影片，透過影像降低使用者的學習門檻。',
+        learnings: [
+      '製作 3 件以上官網重新設計，並負責 20 個以上跨網頁與 App 端的功能模組介面設計。',
+      '完成 3 個符合 AA 級無障礙標準 之網站。',
+      '運用 HTML、CSS 搭配 Angular 框架，將設計稿 100% 轉換成網頁且具備RWD。',
+      '於 2024 年成功推動設計工具轉型，導入 Figma 協作規範，提升設計與研發端 30% 以上的溝通效率。',
+      '設計 10 款以上 的實體 DM 與大型活動海報，並全程管控印刷品質。',
+      '獨立製作多支 2D 平面軟體教學影片，將複雜的系統邏輯轉化為直觀的動態視覺，有效降低客服溝通成本。',
+    ]
+  },
+    {
+    year: '2023.12',
+    company: '產業新尖兵-前端工程師培訓',
+    title: '受訓學員',
+    content: '完成為期4個月的全端工程師課程，從零開始構建具備前後端串接功能的 Web。負責從系統架構規劃、資料庫設計到前後端全端開發。在最終專題中擔任小組長，統籌 5 人開發團隊，於 4 週內從零到一完成具備高度商業邏輯之系統。並透過任務拆解與進度追蹤，確保團隊在能產出高完程度的成品。',
+        learnings: [
+      '開發 20 頁以上系統介面與 90 項以上功能模組。',
+    '完成 12 個以上實作小專案，包含高還原度切版（如 Microsoft 官網複刻）至具備複雜邏輯的網頁',
+    '能將 Figma 設計稿 100% 精準還原為 HTML/SCSS 網頁，並確保跨瀏覽器相容性。',
+    ]
+  },
   {
     year: '2023.07',
     company: '鼎新電腦',
     title: '服務顧問師',
-    content: '擔任企業客戶與系統開發端的關鍵橋樑，主導ERP系統的售後諮詢與問題排除。透過深入的客情訪談，精確診斷客戶在操作流程中的痛點，並提供系統化的解決方案，確保企業營運流程與數位工具完美接軌。',
+    content: '負責ERP軟體（Tiptop、T100）的故障排除，包括解決操作異常和修正報表列印錯誤。定期進行軟體維護及系統整合，以確保高效穩定運行。運用SQL和4GL語言進行數據分析和系統定制，提升系統性能及用戶體驗。與團隊及開發部門合作，共同優化工作流程和軟體功能。在維運系統期間，我意識到強大的功能若缺乏直覺的體驗，將大幅增加企業的溝通成本與操作錯誤率。這份對企業運作邏輯的深刻理解，成為我轉向 UI/UX 領域的基石。',
     learnings: [
-      '擅長傾聽使用者痛點，將客戶非技術性的描述，精準轉譯為開發團隊可理解的邏輯需求與功能規格。',
-      '具備在高複雜度 ERP 架構下定位問題的能力，建立起嚴謹的「輸入、處理、輸出」系統化設計思維。',
-      '第一線觀察不同數位程度用戶的操作行為，深刻理解「好用的介面」如何大幅降低企業的教育訓練成本。',
+      '協助5家客戶進行瀏覽器方案包，將軟體升級到能與Edge相容，並正常運作。',
+      '協助3家客戶整合內部其他相關軟體，如Tiptop與EasyFlow整合',
+      '協助2家客戶更新T100軟體、整合T100軟體與其他軟體',
+      '協助5家以上客戶更新T100單支程式，如採購單、銷售單等程式模組',
     ]
   },
-  {
-    year: '2023.12',
-    company: '產業新尖兵-前端工程師培訓',
-    title: '受訓學員',
-    content: '完成為期半年的全職技術實戰開發訓練，從零開始構建具備前後端串接功能的 Web App。在團隊專案中擔任核心前端開發並兼任 UI 設計，致力於產出高品質、高效能且符合 RWD 響應式規範的網頁產品。',
-        learnings: [
-      '現代前端框架實作：精通 React/Vue 開發邏輯，能自主實作複雜組件並與 API 進行非同步資料串接。',
-    '設計與開發的完美轉譯：運用 SCSS 與 CSS 模組化技術，100% 還原設計稿細節，並確保代碼的維護性。',
-    '互動視覺技術 (Three.js)：探索 3D 網頁技術，將動態視覺與 WebGL 結合，提升網頁的沉浸式體驗。',
-    'Git 團隊協作與工程思維：熟悉 Gitflow 工作流，能與工程團隊高效協作，並具備評估設計方案技術可行性的能力。',
-    ]
-  },
-    {
-    year: '2024.06',
-    company: '全誼/新誼資訊',
-    title: 'UIUX網頁設計師',
-    content: '主要負責為客戶提供網頁設計服務，從理解客戶需求出發，進行市場調研與競品分析，確立設計方向。在設計執行階段，我負責 Wireframe 構思、視覺風格定位、高保真 UI 設計及互動動態設計，並產出完整的設計交付文件。同時，我需與前端工程師緊密協作，確保設計稿能精準落地，並參與後續的品質驗收與優化調整，確保最終產品符合設計初衷與使用者期望。',
-        learnings: [
-      '維護Design System與元件庫',,
-    ]
-  }
+
 ]
 
 const showcaseImages = [meImg, test01,test02, meImg, test01, meImg, test02, test01,]
@@ -160,28 +170,31 @@ let emitted = false // 防止重複觸發
 // 3D Carousel
 let autoRotateTween = null
 let currentAngle = 180
+let carouselImgs = null // 緩存 DOM，避免每幀重複選取
 
-function getBgPos(i) {
-  const ringRotation = gsap.getProperty(carouselRing.value, 'rotationY')
+function getBgPos(i, ringRotation) {
   return (100 - gsap.utils.wrap(0, 360, ringRotation - 180 - i * CAROUSEL_ANGLE) / 360 * 500) + 'px 0px'
 }
 
 function updateBgPositions() {
-  if (!carouselRing.value) return
-  gsap.set(carouselRing.value.querySelectorAll('.carousel-img'), {
-    backgroundPosition: (i) => getBgPos(i)
+  if (!carouselRing.value || !carouselImgs) return
+  gsap.set(carouselImgs, {
+    backgroundPosition: (i) => getBgPos(i, currentAngle)
   })
 }
 
 function rotateTo(angle) {
   if (!carouselRing.value) return
-  currentAngle = angle
   gsap.to(carouselRing.value, {
     rotationY: angle,
     duration: 0.8,
     ease: 'power2.inOut',
-    onUpdate: updateBgPositions,
+    onUpdate: () => {
+      currentAngle = gsap.getProperty(carouselRing.value, 'rotationY')
+      updateBgPositions()
+    },
     onComplete: () => {
+      currentAngle = angle
       if (!isPaused.value) {
         startAutoRotate()
       }
@@ -236,7 +249,8 @@ function stopAutoRotate() {
 
 function initCarousel() {
   if (!carouselRing.value) return
-  const imgs = carouselRing.value.querySelectorAll('.carousel-img')
+  carouselImgs = carouselRing.value.querySelectorAll('.carousel-img')
+  const imgs = carouselImgs
 
   gsap.timeline()
     .set(carouselRing.value, { rotationY: 180 })
@@ -245,7 +259,7 @@ function initCarousel() {
       transformOrigin: `50% 50% ${getCarouselRadius()}px`,
       z: -getCarouselRadius(),
       backgroundImage: (i) => `url(${showcaseImages[i]})`,
-      backgroundPosition: (i) => getBgPos(i),
+      backgroundPosition: (i) => getBgPos(i, 180),
       backgroundSize: 'cover',
       backfaceVisibility: 'hidden'
     })
@@ -391,7 +405,7 @@ onUnmounted(() => {
 .stats-list{
   display: flex;
   gap: 1.5rem;
-  padding: 0.5rem 0;
+  padding-top: 1.5rem;
   .stats-item{
     display: flex;
     flex-direction: column;
@@ -496,7 +510,7 @@ onUnmounted(() => {
     }
     .learning-detail{
       font-size: clamp(0.725rem,1vw,1.25rem);
-      line-height: 120%;
+      line-height: 160%;
       list-style:disc;
       padding-left: 1.5rem;
       li {
@@ -587,21 +601,23 @@ onUnmounted(() => {
     }
   }
   .dec1{
-bottom: -40%;
-  animation: dec-rotate 240s linear infinite;
-  transform-origin: center center;
+    bottom: -40%;
+    animation: dec-rotate 240s linear infinite;
+    transform-origin: center center;
+    will-change: transform;
   }
-    .dec2{
+  .dec2{
     bottom: -50%;
-      animation: dec-rotate2 240s linear infinite;
-  transform-origin: center center;
+    animation: dec-rotate2 240s linear infinite;
+    transform-origin: center center;
+    will-change: transform;
   }
 @keyframes dec-rotate {
-  from { rotate: 360deg; }
-  to { rotate: 0deg; }
+  from { transform: rotate(360deg) translateZ(0); }
+  to { transform: rotate(0deg) translateZ(0); }
 }
 @keyframes dec-rotate2 {
-  from { rotate: 00deg; }
-  to { rotate: 360deg; }
+  from { transform: rotate(0deg) translateZ(0); }
+  to { transform: rotate(360deg) translateZ(0); }
 }
 </style>
