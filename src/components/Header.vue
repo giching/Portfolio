@@ -1,9 +1,9 @@
 <template>
   <nav class="nav_container">
-    <h1 class="main_title">Chi Ching</h1>
+    <h1 class="main_title"><a href="#" @click.prevent="$emit('navigate', 'Index')">Chi Ching</a></h1>
     <ul class="menu_list">
-      <li><a href="" class="menu_item">About Me</a></li>
-      <li><a href="" class="menu_item">Design</a></li>
+      <li><a href="#" @click.prevent="$emit('navigate', 'Index')" class="menu_item" :class="{ active: currentView === 'Index' }">About Me</a></li>
+      <li><a href="#" @click.prevent="$emit('navigate', 'Showcase')" class="menu_item" :class="{ active: currentView === 'Showcase' }">Design</a></li>
     </ul>
     <button class="menu_btn">
       <span></span>
@@ -14,6 +14,13 @@
 </template>
 
 <script setup>
+defineProps({
+  currentView: {
+    type: String,
+    default: 'Index'
+  }
+})
+defineEmits(['navigate'])
 </script>
 
 <style lang="scss" scoped>
@@ -31,9 +38,14 @@
     z-index: 5;
 }
 .main_title{
-    color: $primary-color;
     font-family: $font-family-display;
     font-size: clamp(1.25rem,2vw,2.5rem);
+    a{
+      text-decoration: none;
+    color: $primary-color;
+
+    }
+
 }
 .menu_list{
   display: none;
@@ -49,8 +61,13 @@
     font-size: clamp(1rem,1.2vw,2rem);
     display: inline-block;
     &:hover{
+      text-decoration: underline;
+    }
+    &.active{
       color: $primary-color;
-      transform: scale(1.05);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: default;
     }
   }
 }

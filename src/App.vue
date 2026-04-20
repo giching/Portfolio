@@ -1,7 +1,8 @@
 <script setup>
-import { ref, nextTick } from 'vue'
+import { ref, shallowRef, nextTick } from 'vue'
 import LaptopScene from './view/LaptopScene.vue'
 import Index from './view/Index.vue'
+import Showcase from './view/Showcase.vue'
 import GlowCursor from './view/GlowCursor.vue'
 
 const showIndex = ref(false)
@@ -9,6 +10,18 @@ const indexFadingIn = ref(false)   // Index 正在淡入中
 const indexFadingOut = ref(false)  // Index 正在淡出中
 const locked = ref(false)
 const laptopSceneRef = ref(null)
+const currentView = shallowRef(Index)
+
+function onNavigate(viewName) {
+  if (viewName === 'Index') {
+    currentView.value = Index
+  } else if (viewName === 'Showcase') {
+    currentView.value = Showcase
+  }
+  // Scroll to top when navigating
+  const layer = document.querySelector('.index-layer')
+  if (layer) layer.scrollTop = 0
+}
 
 function onScrollProgress(progress) {
   if (locked.value) return
@@ -58,7 +71,7 @@ function onScrollBack() {
     class="index-layer"
     :class="{ 'fading-in': indexFadingIn, 'fading-out': indexFadingOut }"
   >
-    <Index @scroll-back="onScrollBack" />
+    <component :is="currentView" @scroll-back="onScrollBack" @navigate="onNavigate" />
   </div>
 </template>
 

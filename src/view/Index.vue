@@ -1,6 +1,6 @@
 <template>
   <div class="wrapper" ref="wrapper">
-    <Header @scroll-top="$emit('scroll-top')" />
+    <Header @scroll-top="$emit('scroll-top')" @navigate="(view) => $emit('navigate', view)" currentView="Index" />
     <main class="content-wrapper" ref="contentWrapper">
       <div class="section-box">
         <div class="intro-box">
@@ -71,7 +71,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
           </button>
         </div>
-          <button type="button" class="go-design-btn">View More</button>
+          <button type="button" class="go-design-btn" @click="$emit('navigate', 'Showcase')">View More</button>
           <img src="../assets/img/index/big_dec.svg" alt="" class="dec-img dec1">
           <img src="../assets/img/index/outline_big_dec.svg" alt="" class="dec-img dec2">
         </div>
@@ -157,7 +157,7 @@ function getCarouselRadius() {
   return Math.round((itemWidth + CAROUSEL_GAP) / (2 * Math.sin(Math.PI / CAROUSEL_COUNT)))
 }
 
-const emit = defineEmits(['scroll-top', 'scroll-back'])
+const emit = defineEmits(['scroll-top', 'scroll-back', 'navigate'])
 const wrapper = ref(null)
 const contentWrapper = ref(null)
 const experienceBox = ref(null)
