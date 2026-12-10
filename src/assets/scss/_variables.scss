@@ -1,18 +1,32 @@
-// 基礎顏色變數
-$primary-color: #D6508F;
-$secondary-color: #FFF352;
-$text-color-dark: #333333;
+// 基礎顏色變數 (Figma Design Tokens)
+$primary-color: #b3577e;
+$primary-color-hover: #99466a;
+$secondary-color: #fff352;
+$text-color-dark: #1e1e1e;
+$text-color-black: #000000;
+$text-color-nav: #4d4d4d;
+$text-color-muted: #a3a3a3;
 $text-color-light: #ffffff;
-$bg-color-light: #f5f0e1;
+$bg-color-light: #ffffff;
 
 // 字型家族
-$font-family-sans: 'Noto Sans TC', sans-serif;
+$font-family-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
 $font-family-display: 'Rowdies', sans-serif;
+$font-family-nav: 'Zalando Sans', 'Noto Sans TC', sans-serif;
+$font-family-role: 'Segoe UI', 'Noto Sans TC', sans-serif;
 
-$fs-lg:2rem;
+// 間距與圓角
+$spacing-4: 4px;
+$spacing-8: 8px;
+$spacing-12: 12px;
+$spacing-16: 16px;
+$spacing-24: 24px;
+$fs-lg: 2rem;
 
 // Z-index 管理
 $z-index-base: 0;
 $z-index-above: 1;
 $z-index-overlay: 2;
 $z-index-top: 10;
+$z-index-nav: 50;
+$z-index-modal: 100;

@@ -9,20 +9,23 @@
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  background-color: $bg-color-light;
+}
+
+html,
+body {
   width: 100%;
-  height: 100%;
-  // overflow: hidden;
+  min-height: 100%;
   font-family: $font-family-sans;
+  color: $text-color-dark;
+  background-color: $bg-color-light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #app {
   width: 100%;
-  height: 100%;
-}
-
-/* 隱藏滾動條但保持滾動功能 */
-::-webkit-scrollbar {
-  width: 0;
-  background: transparent;
+  min-height: 100vh;
 }
