@@ -2,12 +2,12 @@ import iconUiux from '@/assets/img/figma/icon-uiux.svg'
 import iconGraphic from '@/assets/img/figma/icon-graphic.svg'
 import iconWeb from '@/assets/img/figma/icon-web.svg'
 import iconMotion from '@/assets/img/figma/icon-motion.svg'
-import projectMacbook from '@/assets/img/figma/project-macbook.png'
-import projectDoodle from '@/assets/img/figma/project-doodle-mockup.jpeg'
-import projectWispo from '@/assets/img/figma/project-wispo-mockup.jpeg'
-import projectTablet from '@/assets/img/figma/project-tablet.png'
-import projectDms from '@/assets/img/figma/project-dms.png'
-import projectLearning from '@/assets/img/figma/project-learning-mockup.jpeg'
+import projectMacbook from '@/assets/img/figma/project-macbook.webp'
+import projectDoodle from '@/assets/img/figma/project-doodle-mockup.webp'
+import projectWispo from '@/assets/img/figma/project-wispo-mockup.webp'
+import projectTablet from '@/assets/img/figma/project-tablet.webp'
+import projectDms from '@/assets/img/figma/project-dms.webp'
+import projectLearning from '@/assets/img/figma/project-learning-mockup.webp'
 
 function loadDetailSlides(modules) {
   return Object.keys(modules)

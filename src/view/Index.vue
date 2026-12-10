@@ -74,6 +74,8 @@
                 <img
                   :src="heroPortrait"
                   alt="Chi Ching portrait"
+                  fetchpriority="high"
+                  decoding="async"
                   class="portrait-photo"
                 />
               </div>
@@ -181,12 +183,20 @@
           >
             <!-- Specific artwork framing matching Figma -->
             <div v-if="project.frameType === 'campus'" class="campus-bezel">
-              <img :src="project.image" :alt="project.name" class="campus-img" />
+              <img
+                :src="project.image"
+                :alt="project.name"
+                loading="lazy"
+                decoding="async"
+                class="campus-img"
+              />
             </div>
             <img
               v-else
               :src="project.image"
               :alt="project.name"
+              loading="lazy"
+              decoding="async"
               class="project-artwork"
               :class="`project-artwork--${project.frameType}`"
             />
@@ -290,7 +300,7 @@ import {
 } from '@/composables/usePortfolioAnimations'
 
 // Decorative & portrait Figma assets
-import heroPortrait from '@/assets/img/figma/hero-portrait.png'
+import heroPortrait from '@/assets/img/figma/hero-portrait.webp'
 import blobHeroOutline from '@/assets/img/figma/blob-hero-outline.svg'
 import blobPortraitYellow from '@/assets/img/figma/blob-portrait-yellow.svg'
 import blobPortraitOutline from '@/assets/img/figma/blob-portrait-outline.svg'
