@@ -173,7 +173,7 @@
             :key="project.id"
             class="project-card"
             :class="project.gridClass"
-            :style="{ backgroundColor: project.bg }"
+            :style="project.bg ? { backgroundColor: project.bg } : undefined"
             tabindex="0"
             role="button"
             :aria-label="project.name"
@@ -270,7 +270,7 @@
                 <div
                   class="project-modal-preview"
                   :class="{ 'project-modal-preview--cover': selectedProject.frameType === 'cover' }"
-                  :style="{ backgroundColor: selectedProject.bg }"
+                  :style="selectedProject.bg ? { backgroundColor: selectedProject.bg } : undefined"
                 >
                   <img :src="selectedProject.image" :alt="selectedProject.name" />
                 </div>
@@ -279,7 +279,7 @@
                   <h3 :id="`project-modal-${selectedProject.id}`" class="modal-title">
                     {{ selectedProject.name }}
                   </h3>
-                  <p class="modal-subtitle">{{ selectedProject.fullDesc }}</p>
+                  <p class="modal-subtitle">{{ selectedProject.shortDesc }}</p>
                 </div>
               </template>
             </div>

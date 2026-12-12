@@ -99,11 +99,12 @@ onUnmounted(() => {
   left: 0;
   width: 100%;
   backdrop-filter: blur(8px);
+  background-color: #ffffff5f;
   z-index: $z-index-nav;
   transition: box-shadow 0.25s ease;
 
   &.scrolled {
-    box-shadow: 0 2px 16px rgba(179, 87, 126, 0.08);
+    box-shadow: 0 2px 16px rgba(199, 199, 199, 0.5);
   }
 }
 

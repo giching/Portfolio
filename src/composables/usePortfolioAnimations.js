@@ -272,7 +272,7 @@ export function usePortfolioAnimations({
       const expTl = gsap.timeline({
         scrollTrigger: {
           trigger: experienceSectionRef.value,
-          start: () => `top ${syncHeaderHeightVar()}px`,
+          start: 'top top',
           end: () => `+=${Math.max(500, getExperienceScrollAmount() * 1.3)}`,
           pin: true,
           pinSpacing: true,

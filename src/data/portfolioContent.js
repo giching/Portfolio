@@ -50,6 +50,13 @@ const dmsDetailSlides = loadDetailSlides(
   })
 )
 
+const learningLibraryDetailSlides = loadDetailSlides(
+  import.meta.glob('../assets/img/showcase/learning-library/*.webp', {
+    eager: true,
+    import: 'default'
+  })
+)
+
 export const contactEmail = 'wendy57372@gmail.com'
 
 export const portfolioContent = {
@@ -152,12 +159,9 @@ export const portfolioContent = {
     projects: [
       {
         id: 'milk-web',
-        name: '生生喝鮮乳 活動官方網站',
-        category: 'Web UI/UX · RWD',
-        shortDesc: '鮮乳補助計畫專屬網站設計，整合活潑插畫與清晰資訊架構。',
-        fullDesc:
-          '為校園鮮乳補助計畫打造的官方網站介面，結合親切插畫視覺與高可讀性的版面配置，兼顧無障礙瀏覽體驗與跨裝置響應式呈現。',
-        bg: '#7babda',
+        name: '生生好骨力官方網站',
+        category: 'Web UI/UX',
+        shortDesc: '專為學生喝鮮乳的補助計畫設計的網站，整合了政策相關資訊。',
         image: projectMacbook,
         detailImages: milkWebDetailSlides,
         gridClass: 'project-card--span2 project-card--tall',
@@ -167,10 +171,7 @@ export const portfolioContent = {
         id: 'doodle-world',
         name: 'Doodle World',
         category: 'Mobile App UI/UX',
-        shortDesc: '專為兒童打造的趣味繪畫互動 App 介面與視覺系統。',
-        fullDesc:
-          '以童趣色彩與大按鈕互動設計為核心的兒童繪畫學習 App，包含登入流程、畫作展示與趣味任務介面，降低孩童操作門檻。',
-        bg: '#e8dcc4',
+        shortDesc: '專為幼童與家長打造的繪畫App入口介面。運用手繪插畫、畫筆與調色盤等元素，營造活潑的童趣氛圍。',
         image: projectDoodle,
         detailImages: doodleWorldDetailSlides,
         gridClass: 'project-card--span1 project-card--tall',
@@ -180,10 +181,7 @@ export const portfolioContent = {
         id: 'wispo',
         name: 'Wispo',
         category: 'Mobile App UI/UX',
-        shortDesc: '現代感運動社群 App，打造俐落流暢的登入與個人體驗。',
-        fullDesc:
-          '結合明亮薄荷綠與漸層紫主視覺的行動應用程式設計，建立一致的元件庫與直覺的操作動線，提升使用者日常互動黏著度。',
-        bg: '#d9d4f7',
+        shortDesc: '針對學童設計的學習點數獎勵系統，以「點數金幣」作為核心視覺元素，在進入 App 時快速傳達累積點數兌換禮品的樂趣。',
         image: projectWispo,
         detailImages: wispoDetailSlides,
         gridClass: 'project-card--span1 project-card--tall',
@@ -191,11 +189,9 @@ export const portfolioContent = {
       },
       {
         id: 'school-board',
-        name: '校園數位公告看板系統',
+        name: '會議簽到系統',
         category: 'Tablet / Dashboard UI',
-        shortDesc: '深色模式校園資訊整合看板，兼顧遠距易讀性與即時訊息推播。',
-        fullDesc:
-          '針對校園大螢幕與平板裝置規劃的深色介面電子看板，清晰分區呈現公告列表、時間資訊、QR Code 與活動影音內容。',
+        shortDesc: '整合會議資訊的系統，提供電子簽到退功能。',
         bg: '#5f5f5f',
         image: projectTablet,
         detailImages: schoolBoardDetailSlides,
@@ -206,24 +202,19 @@ export const portfolioContent = {
         id: 'dms-system',
         name: 'DMS 管理系統',
         category: 'Enterprise App UI/UX',
-        shortDesc: '企業文件與流程管理行動端介面，簡化複雜查詢與簽核體驗。',
-        fullDesc:
-          '專為企業內部人員設計的 DMS 行動管理系統，將繁雜的表單列表與權限流程重新梳理，提供專業清爽的藍白色調操作介面。',
-        bg: '#7babda',
+        shortDesc: '協助使用者透過手機即可完成設備監控、遠端控制與日常管理工作，提升整體管理效率與使用體驗。',
         image: projectDms,
         detailImages: dmsDetailSlides,
         gridClass: 'project-card--span2 project-card--short',
-        frameType: 'dms'
+        frameType: 'cover'
       },
       {
         id: 'learning-library',
-        name: '學習智慧庫 App',
+        name: '學習智慧庫',
         category: 'Mobile App UI/UX',
-        shortDesc: '結合雲端知識意象的數位學習平台，打造清晰直覺的行動閱讀與探索體驗。',
-        fullDesc:
-          '以柔和藍天白雲與知識連線視覺打造的「學習智慧庫 Learning Library」行動應用程式，提供友善親切的啟動體驗與清晰的數位學習資源架構。',
-        bg: '#eceef0',
+        shortDesc: '整合雲端知識管理、數位學習資源與AI智慧助理，建立個人化的數位學習空間',
         image: projectLearning,
+        detailImages: learningLibraryDetailSlides,
         gridClass: 'project-card--span1 project-card--short',
         frameType: 'cover'
       }
@@ -330,9 +321,6 @@ export const portfolioContent = {
         name: 'Campus Fresh Milk Portal',
         category: 'Web UI/UX · RWD',
         shortDesc: 'Playful illustrated campaign portal with clear information architecture.',
-        fullDesc:
-          'Official campaign website designed for the student fresh milk program, pairing warm custom illustrations with an accessible, responsive layout.',
-        bg: '#7babda',
         image: projectMacbook,
         detailImages: milkWebDetailSlides,
         gridClass: 'project-card--span2 project-card--tall',
@@ -343,9 +331,6 @@ export const portfolioContent = {
         name: 'Doodle World',
         category: 'Mobile App UI/UX',
         shortDesc: 'Playful drawing & creative learning mobile app designed for kids.',
-        fullDesc:
-          'An approachable children’s drawing app featuring bright visual hierarchy, friendly character graphics, and intuitive touch targets.',
-        bg: '#e8dcc4',
         image: projectDoodle,
         detailImages: doodleWorldDetailSlides,
         gridClass: 'project-card--span1 project-card--tall',
@@ -356,9 +341,6 @@ export const portfolioContent = {
         name: 'Wispo',
         category: 'Mobile App UI/UX',
         shortDesc: 'Modern sports community mobile app with fresh mint-and-violet styling.',
-        fullDesc:
-          'Mobile interface and onboarding system designed for a sports social platform, built on a reusable Figma component library.',
-        bg: '#d9d4f7',
         image: projectWispo,
         detailImages: wispoDetailSlides,
         gridClass: 'project-card--span1 project-card--tall',
@@ -369,8 +351,6 @@ export const portfolioContent = {
         name: 'Smart Campus Digital Signage',
         category: 'Tablet / Dashboard UI',
         shortDesc: 'High-contrast dark-mode digital bulletin board for campus displays.',
-        fullDesc:
-          'Dark-mode tablet and hallway signage interface organizing live announcements, schedules, QR check-in, and campus event highlights.',
         bg: '#5f5f5f',
         image: projectTablet,
         detailImages: schoolBoardDetailSlides,
@@ -382,23 +362,18 @@ export const portfolioContent = {
         name: 'DMS Management System',
         category: 'Enterprise App UI/UX',
         shortDesc: 'Enterprise document management app streamlining mobile workflows.',
-        fullDesc:
-          'Mobile enterprise DMS interface simplifying complex record lookup, approval statuses, and account management into a crisp visual system.',
-        bg: '#7babda',
         image: projectDms,
         detailImages: dmsDetailSlides,
         gridClass: 'project-card--span2 project-card--short',
-        frameType: 'dms'
+        frameType: 'cover'
       },
       {
         id: 'learning-library',
         name: 'Learning Library App',
         category: 'Mobile App UI/UX',
         shortDesc: 'Cloud-inspired mobile learning platform designed for intuitive reading and knowledge discovery.',
-        fullDesc:
-          'Mobile UI/UX for Learning Library, combining calming sky-and-cloud brand visuals with a clear, approachable learning resource architecture.',
-        bg: '#eceef0',
         image: projectLearning,
+        detailImages: learningLibraryDetailSlides,
         gridClass: 'project-card--span1 project-card--short',
         frameType: 'cover'
       }
