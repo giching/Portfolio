@@ -62,7 +62,7 @@ export const contactEmail = 'wendy57372@gmail.com'
 export const portfolioContent = {
   zh: {
     bio: '具備設計與前端開發背景的 UI/UX 設計師，善於運用 AI 加速原型製作與前端開發，並透過設計優化視覺呈現與互動體驗。\n目前負責 UI 設計、互動規劃及前端實作，熟悉 Figma 元件化設計、Web / App 跨平台介面設計，以及 HTML、CSS、JavaScript 等前端技術，擁有從設計到實作的完整工作經驗。',
-    contactBtn: 'Contact me',
+    contactBtn: '聯絡我',
     // 成就統計資料：直接修改 value / suffix / label / sub（選填）或新增項目即可
     stats: [
       {

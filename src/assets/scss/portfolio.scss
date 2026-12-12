@@ -50,6 +50,23 @@
   img {
     display: block;
     max-width: none;
+    animation: hero-blob-spin 30s linear infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      animation: none;
+    }
+  }
+}
+
+@keyframes hero-blob-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -104,8 +121,7 @@
 
   &:hover {
     background-color: $primary-color-hover;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(179, 87, 126, 0.28);
+    transform: scale(1.05);
   }
 
   &:active {

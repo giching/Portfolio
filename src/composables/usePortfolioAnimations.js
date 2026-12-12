@@ -67,7 +67,7 @@ export function usePortfolioAnimations({
 
       // 1. Hero & Header Entrance Choreography
       if (!prefersReducedMotion) {
-        gsap.set(['.contact-btn', '.skill-card'], { transition: 'none' })
+        gsap.set(['.contact-btn', '.skill-icon-slot'], { transition: 'none' })
         const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
         heroTl
@@ -82,7 +82,7 @@ export function usePortfolioAnimations({
             0
           )
           .from(
-            '.hero-outline-blob img',
+            '.hero-outline-blob',
             {
               opacity: 0,
               scale: 0.85,
@@ -213,31 +213,69 @@ export function usePortfolioAnimations({
           delay: 1.3
         })
 
-        gsap.to('.hero-outline-blob img', {
-          y: 8,
-          x: 5,
-          rotation: 3,
-          duration: 6,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          delay: 1.0
-        })
+        // 2. Skills Section Editorial Curtain Reveal
+        // Each column unveils its icon, title, and description via crisp clip-path wipes.
+        const skillsSectionEl = pageRef.value.querySelector('.skills-section')
+        const isSkillsInInitialView =
+          skillsSectionEl &&
+          skillsSectionEl.getBoundingClientRect().top < window.innerHeight * 0.84
 
-        // 2. Skills Section Stagger Reveal
-        gsap.from('.skill-card', {
-          y: 32,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,transition',
-          scrollTrigger: {
-            trigger: '.skills-section',
-            start: 'top 84%',
-            once: true
-          }
-        })
+        const skillsTl = gsap.timeline(
+          isSkillsInInitialView
+            ? {}
+            : {
+                scrollTrigger: {
+                  trigger: '.skills-section',
+                  start: 'top 84%',
+                  once: true
+                }
+              }
+        )
+
+        skillsTl
+          .fromTo(
+            '.skill-icon-slot',
+            { clipPath: 'inset(0% 0% 100% 0%)', y: -12, opacity: 0 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              ease: 'power3.out',
+              clearProps: 'clipPath,transform,opacity,transition'
+            },
+            0
+          )
+          .fromTo(
+            '.skill-title',
+            { clipPath: 'inset(0% 0% 100% 0%)', y: -12, opacity: 0 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              y: 0,
+              opacity: 1,
+              duration: 0.58,
+              ease: 'power3.out',
+              clearProps: 'clipPath,transform,opacity'
+            },
+            0.08
+          )
+          .fromTo(
+            '.skill-desc',
+            { clipPath: 'inset(0% 0% 100% 0%)', y: -14, opacity: 0 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              ease: 'power3.out',
+              clearProps: 'clipPath,transform,opacity'
+            },
+            0.16
+          )
+
+        if (isSkillsInInitialView) {
+          heroTl.add(skillsTl, 1.05)
+        }
 
         // 3. Experience Section Entrance Reveal
         gsap.from('.experience-title', {
