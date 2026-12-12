@@ -27,10 +27,24 @@
   gap: 24px;
 
   @media (max-width: 1024px) {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 32px 24px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title portrait'
+      'bio bio'
+      'cta cta'
+      'stats stats';
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 16px;
+    padding: 28px 24px 24px;
     min-height: auto;
+  }
+
+  @media (max-width: 576px) {
+    column-gap: 8px;
+    row-gap: 14px;
+    padding: 24px 16px 20px;
   }
 }
 
@@ -79,6 +93,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
+
+  @media (max-width: 1024px) {
+    display: contents;
+  }
 }
 
 .hero-title {
@@ -89,6 +107,19 @@
   color: $primary-color;
   display: flex;
   flex-direction: column;
+
+  @media (max-width: 1024px) {
+    grid-area: title;
+    position: relative;
+    z-index: 2;
+    font-size: clamp(32px, 5.2vw, 52px);
+  }
+
+  @media (max-width: 576px) {
+    font-size: clamp(22px, 6.2vw, 32px);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
 }
 
 .hero-bio {
@@ -99,6 +130,13 @@
   color: $text-color-dark;
   max-width: 623px;
   white-space: pre-line;
+
+  @media (max-width: 1024px) {
+    grid-area: bio;
+    position: relative;
+    z-index: 2;
+    max-width: none;
+  }
 }
 
 .contact-btn {
@@ -118,6 +156,13 @@
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+  @media (max-width: 1024px) {
+    grid-area: cta;
+    justify-self: start;
+    position: relative;
+    z-index: 2;
+  }
 
   &:hover {
     background-color: $primary-color-hover;
@@ -139,6 +184,12 @@
   align-items: flex-start;
   gap: 12px;
   flex-wrap: wrap;
+
+  @media (max-width: 1024px) {
+    grid-area: stats;
+    position: relative;
+    z-index: 2;
+  }
 }
 
 .stat-item {
@@ -227,14 +278,27 @@
   }
 
   @media (max-width: 1024px) {
-    --portrait-scale: 0.82;
+    grid-area: portrait;
+    --portrait-scale: 0.52;
     align-self: center;
-    margin-right: 0;
-    margin-top: 16px;
+    justify-self: end;
+    margin-right: -12px;
+    margin-top: 0;
+  }
+
+  @media (max-width: 768px) {
+    --portrait-scale: 0.42;
+    margin-right: -10px;
   }
 
   @media (max-width: 576px) {
-    --portrait-scale: 0.62;
+    --portrait-scale: 0.3;
+    margin-right: -8px;
+  }
+
+  @media (max-width: 400px) {
+    --portrait-scale: 0.26;
+    margin-right: -6px;
   }
 }
 
