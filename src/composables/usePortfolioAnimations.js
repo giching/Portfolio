@@ -21,14 +21,6 @@ export function usePortfolioAnimations({
   let gsapCtx = null
   let resizeObserver = null
 
-  function syncHeaderHeightVar() {
-    const h = getHeaderHeight()
-    if (pageRef.value) {
-      pageRef.value.style.setProperty('--header-height', `${h}px`)
-    }
-    return h
-  }
-
   function getExperienceScrollAmount() {
     if (!experienceTrackRef.value || !experienceViewportRef.value) return 0
     const items = experienceTrackRef.value.querySelectorAll('.experience-item')
@@ -52,7 +44,6 @@ export function usePortfolioAnimations({
     }
     if (!pageRef.value || !experienceSectionRef.value || !experienceTrackRef.value) return
 
-    syncHeaderHeightVar()
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     gsapCtx = gsap.context(() => {
@@ -387,7 +378,6 @@ export function usePortfolioAnimations({
   }
 
   function handleWindowLoad() {
-    syncHeaderHeightVar()
     ScrollTrigger.refresh()
   }
 
@@ -402,7 +392,6 @@ export function usePortfolioAnimations({
     nextTick(() => {
       initPageAnimations()
       resizeObserver = new ResizeObserver(() => {
-        syncHeaderHeightVar()
         ScrollTrigger.refresh()
       })
       if (experienceViewportRef.value) {
@@ -410,7 +399,6 @@ export function usePortfolioAnimations({
       }
       if (document.fonts?.ready) {
         document.fonts.ready.then(() => {
-          syncHeaderHeightVar()
           ScrollTrigger.refresh()
         })
       }
