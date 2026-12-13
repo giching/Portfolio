@@ -147,12 +147,14 @@ export const portfolioContent = {
         company: '全誼/新誼資訊',
         title: 'UIUX網頁設計師',
         content:
-          '負責介面設計、互動原型製作及前端切版，涵蓋從設計到實作的完整流程。善用 AI 工具加速原型製作與前端開發，並持續優化介面視覺與互動細節。後續導入 Figma 元件化設計，整合 Web 與 App 跨平台設計需求，並運用 HTML、CSS 搭配 Angular 框架進行前端開發。此外，也負責平面設計及 2D 教學動畫製作。',
+          '負責介面設計、互動原型製作及前端切版，涵蓋從設計到實作的完整流程。善用 AI 工具加速原型製作與前端開發，並持續優化介面視覺與互動細節。導入 Figma 元件化設計，整合 Web 與 App 跨平台設計需求，並運用 HTML、CSS 搭配 Angular 框架進行前端開發。',
         learnings: [
+          '運用 AI 工具建立可擴充的 UI 元件規範，提升版面一致性，並縮減設計與開發之間的落差。',
           '完成 20+ 網頁改版專案及 20+ 跨平台功能模組設計。',
-          '設計與實作 5+ 符合 WCAG AA 級無障礙標準的網站。',
-          '負責設計稿至前端頁面的完整實作，包含 RWD 響應式網頁開發',
-          '導入 Figma 協作規範，提升設計與研發端 30% 以上溝通效率。'
+          '交付 5 個以上符合 WCAG 2.0 AA 級無障礙標準的網站。',
+          '使用 HTML、CSS 與 Angular 將 UI 設計稿實作為響應式網頁。',
+          '主導設計工具從 Adobe XD 轉換至 Figma，將設計協作效率提升超過 30%。',
+          '製作 DM、海報及 2D 動畫等，透過視覺與動態設計優化產品體驗。'
         ]
       }
     ],
@@ -306,12 +308,14 @@ export const portfolioContent = {
         company: 'ChuanYi / XinYi Info',
         title: 'UI/UX Web Designer',
         content:
-          'Lead end-to-end UI design, interactive prototyping, and front-end markup from concept to production. Leverage AI tools to accelerate prototyping and front-end development while continuously refining visual craft and interaction details. Introduced Figma component-based design to unify cross-platform Web and App needs, build front-end interfaces with HTML, CSS, and Angular, and produce graphic assets alongside 2D instructional animations.',
+          'Lead end-to-end UI design, interactive prototyping, and front-end markup from concept to production. Leverage AI tools to accelerate prototyping and front-end development while continuously refining visual craft and interaction details. Introduced Figma component-based design to unify cross-platform Web and App needs and build front-end interfaces with HTML, CSS, and Angular.',
         learnings: [
+          'Established scalable UI component guidelines with AI tools to improve layout consistency and bridge the gap between design and engineering.',
           'Completed 20+ website redesign projects and designed 20+ cross-platform feature modules.',
-          'Designed and implemented 5+ websites certified to WCAG 2.1 AA accessibility standards.',
-          'Own full design-to-code implementation, including responsive web (RWD) development.',
-          'Introduced Figma collaboration workflows, improving design-to-engineering efficiency by 30%+.'
+          'Delivered 5+ websites compliant with WCAG 2.0 AA accessibility standards.',
+          'Translated UI designs into responsive web pages using HTML, CSS, and Angular.',
+          'Led the migration from Adobe XD to Figma, boosting design collaboration efficiency by over 30%.',
+          'Created DMs, posters, and 2D motion graphics to elevate product experience through visual and motion design.'
         ]
       }
     ],

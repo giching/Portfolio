@@ -120,7 +120,11 @@
           </div>
 
           <div class="experience-slider-col">
-            <div ref="experienceViewportRef" class="experience-viewport">
+            <div
+              ref="experienceViewportRef"
+              class="experience-viewport"
+              @scroll.passive="handleExperienceScroll"
+            >
               <div ref="experienceTrackRef" class="experience-timeline">
                 <article
                   v-for="(exp, idx) in currentContent.experiences"
@@ -155,6 +159,22 @@
                     </li>
                   </ul>
                 </article>
+              </div>
+            </div>
+
+            <div class="experience-mobile-controls">
+              <div class="experience-dots" role="tablist" :aria-label="lang === 'zh' ? '切換經歷年份' : 'Switch experience year'">
+                <button
+                  v-for="(exp, idx) in currentContent.experiences"
+                  :key="exp.year"
+                  type="button"
+                  role="tab"
+                  class="experience-dot"
+                  :class="{ 'is-active': activeExpIndex === idx }"
+                  :aria-selected="activeExpIndex === idx"
+                  :aria-label="exp.year"
+                  @click="scrollToExperience(idx)"
+                />
               </div>
             </div>
           </div>
@@ -400,6 +420,7 @@ const selectedProject = ref(null)
 const showPreloader = ref(true)
 const isPageReady = ref(false)
 const showBackToTop = ref(false)
+const activeExpIndex = ref(0)
 
 // Section refs for GSAP animations
 const pageRef = ref(null)
@@ -442,6 +463,47 @@ function scrollToSection(sectionId) {
 function scrollToTop() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+}
+
+function handleExperienceScroll() {
+  const viewport = experienceViewportRef.value
+  const track = experienceTrackRef.value
+  if (!viewport || !track) return
+  const items = track.querySelectorAll('.experience-item')
+  if (!items.length) return
+
+  const leftPad = parseFloat(getComputedStyle(track).paddingLeft) || 0
+  const scrollLeft = viewport.scrollLeft + leftPad
+  let closestIdx = 0
+  let minDist = Infinity
+  items.forEach((item, idx) => {
+    const dist = Math.abs(item.offsetLeft - scrollLeft)
+    if (dist < minDist) {
+      minDist = dist
+      closestIdx = idx
+    }
+  })
+  activeExpIndex.value = closestIdx
+}
+
+function scrollToExperience(idx) {
+  const viewport = experienceViewportRef.value
+  const track = experienceTrackRef.value
+  if (!viewport || !track) return
+  const items = track.querySelectorAll('.experience-item')
+  if (!items.length) return
+
+  const clamped = Math.max(0, Math.min(items.length - 1, idx))
+  const target = items[clamped]
+  if (!target) return
+
+  const leftPad = parseFloat(getComputedStyle(track).paddingLeft) || 0
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  viewport.scrollTo({
+    left: Math.max(0, target.offsetLeft - leftPad),
+    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+  })
+  activeExpIndex.value = clamped
 }
 
 function handleKeydown(e) {

@@ -20,6 +20,7 @@ export function usePortfolioAnimations({
   isReady = ref(true)
 }) {
   let gsapCtx = null
+  let gsapMm = null
   let resizeObserver = null
   let heroEntranceTl = null
   let ambientFloats = []
@@ -81,6 +82,10 @@ export function usePortfolioAnimations({
   }
 
   function initPageAnimations() {
+    if (gsapMm) {
+      gsapMm.revert()
+      gsapMm = null
+    }
     if (gsapCtx) {
       gsapCtx.revert()
       gsapCtx = null
@@ -328,27 +333,34 @@ export function usePortfolioAnimations({
         })
       }
 
-      // 4. Experience Pinned Horizontal Slider (created in DOM order before Showcase triggers)
-      const expTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: experienceSectionRef.value,
-          start: 'top top',
-          end: () => `+=${Math.max(500, getExperienceScrollAmount() * 1.3)}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.4,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
+      // 4. Experience Pinned Horizontal Slider (desktop only; mobile uses native horizontal swipe)
+      gsapMm = gsap.matchMedia()
+      gsapMm.add('(min-width: 769px)', () => {
+        if (experienceViewportRef.value) {
+          experienceViewportRef.value.scrollLeft = 0
         }
-      })
 
-      expTl
-        .to(experienceTrackRef.value, {
-          x: () => -getExperienceScrollAmount(),
-          ease: 'none',
-          duration: TRACK_DURATION
+        const expTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: experienceSectionRef.value,
+            start: 'top top',
+            end: () => `+=${Math.max(500, getExperienceScrollAmount() * 1.3)}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.4,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+          }
         })
-        .to({}, { duration: HOLD_DURATION })
+
+        expTl
+          .to(experienceTrackRef.value, {
+            x: () => -getExperienceScrollAmount(),
+            ease: 'none',
+            duration: TRACK_DURATION
+          })
+          .to({}, { duration: HOLD_DURATION })
+      })
 
       // 5. Showcase & Footer Scroll Reveals (after pinned section so pinSpacing is accounted for)
       if (!prefersReducedMotion) {
@@ -447,6 +459,10 @@ export function usePortfolioAnimations({
   })
 
   onUnmounted(() => {
+    if (gsapMm) {
+      gsapMm.revert()
+      gsapMm = null
+    }
     if (gsapCtx) {
       gsapCtx.revert()
       gsapCtx = null
