@@ -13,7 +13,7 @@
       @toggle-lang="toggleLang"
     />
 
-    <main>
+    <main class="portfolio-main">
       <!-- Hero / About Section -->
       <section id="about" class="hero-section">
         <div class="hero-inner">
@@ -214,11 +214,80 @@
           </article>
         </div>
       </section>
+
+      <!-- Back to Top Button (stays within main, stops above footer) -->
+      <div class="back-to-top-dock">
+        <Transition name="back-to-top-fade">
+          <button
+            v-if="showBackToTop && isPageReady && !selectedProject"
+            type="button"
+            class="back-to-top-btn"
+            :aria-label="lang === 'zh' ? '回到頂部' : 'Back to top'"
+            :title="lang === 'zh' ? '回到頂部' : 'Back to top'"
+            @click="scrollToTop"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 19V5" />
+              <path d="M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        </Transition>
+      </div>
     </main>
 
     <!-- Footer -->
     <footer class="site-footer">
-      <p class="footer-copy">Copyright ©2026 Chiching. All rights reserved.</p>
+      <div class="footer-inner">
+        <div class="footer-bottom">
+          <a
+            href="#about"
+            class="footer-brand"
+            aria-label="Chi Ching"
+            @click.prevent="scrollToTop"
+          >
+            <svg
+              class="footer-brand-mark"
+              viewBox="150 156 232 184"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <g transform="rotate(90 267.2535 247.8005)">
+                <circle cx="228.413" cy="167.903" r="27.587" fill="currentColor" />
+                <circle cx="312.707" cy="167.903" r="27.587" fill="currentColor" />
+                <g transform="translate(0, 33.343)">
+                  <path
+                    d="M211.525,213.879C199.782,240.749,197.647,274.293,224.722,292.64C248.47,308.716,283.866,307.984,307.873,292.857C335.896,275.183,336.012,242.711,322.374,215.584"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="35"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              </g>
+            </svg>
+            <span class="footer-brand-name">Chi Ching</span>
+          </a>
+
+          <nav class="footer-nav" aria-label="Footer Navigation">
+            <a href="#about" class="footer-nav-link" @click.prevent="scrollToSection('about')">About</a>
+            <a href="#showcase" class="footer-nav-link" @click.prevent="scrollToSection('showcase')">Showcase</a>
+          </nav>
+        </div>
+
+        <p class="footer-copy">© {{ currentYear }} Chi Ching. All rights reserved.</p>
+      </div>
     </footer>
 
     <!-- Project Preview Modal -->
@@ -239,7 +308,10 @@
           </button>
           <div
             class="modal-backdrop"
-            :class="{ 'modal-backdrop--detail': selectedDetailImages.length }"
+            :class="{
+              'modal-backdrop--detail': selectedDetailImages.length,
+              'modal-backdrop--single': selectedDetailImages.length === 1
+            }"
             role="dialog"
             aria-modal="true"
             :aria-labelledby="`project-modal-${selectedProject.id}`"
@@ -247,7 +319,10 @@
           >
             <div
               class="modal-card modal-card--project"
-              :class="{ 'modal-card--detail': selectedDetailImages.length }"
+              :class="{
+                'modal-card--detail': selectedDetailImages.length,
+                'modal-card--single': selectedDetailImages.length === 1
+              }"
             >
               <button
                 v-if="!selectedDetailImages.length"
@@ -318,11 +393,13 @@ import lineTimeline2 from '@/assets/img/figma/line-timeline-2.svg'
 import blobShowcaseYellow from '@/assets/img/figma/blob-showcase-yellow.svg'
 import blobShowcasePink from '@/assets/img/figma/blob-showcase-pink.svg'
 
+const currentYear = new Date().getFullYear()
 const lang = ref('zh')
 const activeSection = ref('about')
 const selectedProject = ref(null)
 const showPreloader = ref(true)
 const isPageReady = ref(false)
+const showBackToTop = ref(false)
 
 // Section refs for GSAP animations
 const pageRef = ref(null)
@@ -362,6 +439,11 @@ function scrollToSection(sectionId) {
   window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
 }
 
+function scrollToTop() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+}
+
 function handleKeydown(e) {
   if (e.key === 'Escape') {
     selectedProject.value = null
@@ -369,6 +451,7 @@ function handleKeydown(e) {
 }
 
 function handleScrollSpy() {
+  showBackToTop.value = window.scrollY > 320
   const showcaseEl = document.getElementById('showcase')
   if (!showcaseEl) return
   const rect = showcaseEl.getBoundingClientRect()

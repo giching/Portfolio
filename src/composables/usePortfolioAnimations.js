@@ -104,7 +104,7 @@ export function usePortfolioAnimations({
 
       // 1. Hero & Header Entrance Choreography
       if (!prefersReducedMotion) {
-        gsap.set(['.contact-btn', '.skill-icon-slot'], { transition: 'none' })
+        gsap.set(['.hero-section .contact-btn', '.skill-icon-slot'], { transition: 'none' })
         const heroTl = gsap.timeline({
           paused: !isReady.value,
           defaults: { ease: 'power3.out' }
@@ -154,7 +154,7 @@ export function usePortfolioAnimations({
             '-=0.45'
           )
           .from(
-            '.contact-btn',
+            '.hero-section .contact-btn',
             {
               y: 18,
               opacity: 0,
