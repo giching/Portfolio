@@ -1,5 +1,11 @@
 <template>
   <div ref="pageRef" class="portfolio-page">
+    <PagePreloader
+      v-if="showPreloader"
+      @reveal="handlePreloaderReveal"
+      @done="handlePreloaderDone"
+    />
+
     <Header
       :active-section="activeSection"
       :lang="lang"
@@ -293,6 +299,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import Header from '@/components/Header.vue'
+import PagePreloader from '@/components/PagePreloader.vue'
 import { contactEmail, portfolioContent } from '@/data/portfolioContent'
 import {
   getHeaderHeight,
@@ -314,6 +321,8 @@ import blobShowcasePink from '@/assets/img/figma/blob-showcase-pink.svg'
 const lang = ref('zh')
 const activeSection = ref('about')
 const selectedProject = ref(null)
+const showPreloader = ref(true)
+const isPageReady = ref(false)
 
 // Section refs for GSAP animations
 const pageRef = ref(null)
@@ -366,16 +375,29 @@ function handleScrollSpy() {
   activeSection.value = rect.top <= 160 ? 'showcase' : 'about'
 }
 
-watch(selectedProject, (project) => {
-  document.body.style.overflow = project ? 'hidden' : ''
-})
+function handlePreloaderReveal() {
+  isPageReady.value = true
+}
+
+function handlePreloaderDone() {
+  showPreloader.value = false
+}
+
+watch(
+  [isPageReady, selectedProject],
+  ([ready, project]) => {
+    document.body.style.overflow = !ready || project ? 'hidden' : ''
+  },
+  { immediate: true }
+)
 
 usePortfolioAnimations({
   pageRef,
   experienceSectionRef,
   experienceViewportRef,
   experienceTrackRef,
-  lang
+  lang,
+  isReady: isPageReady
 })
 
 onMounted(() => {

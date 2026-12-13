@@ -1,4 +1,4 @@
-import { watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -16,10 +16,53 @@ export function usePortfolioAnimations({
   experienceSectionRef,
   experienceViewportRef,
   experienceTrackRef,
-  lang
+  lang,
+  isReady = ref(true)
 }) {
   let gsapCtx = null
   let resizeObserver = null
+  let heroEntranceTl = null
+  let ambientFloats = []
+  let statReelsInitialized = false
+
+  function initStatReels() {
+    if (statReelsInitialized || !gsapCtx || !pageRef.value) return
+    statReelsInitialized = true
+
+    gsapCtx.add(() => {
+      const statTracks = pageRef.value.querySelectorAll('.stat-reel-track')
+      statTracks.forEach((track, idx) => {
+        const target = Number(track.dataset.target) || 0
+        const total = target + 1
+        gsap.fromTo(
+          track,
+          { yPercent: 0 },
+          {
+            yPercent: -(target / total) * 100,
+            duration: idx === 0 ? 1.5 : 1.25,
+            delay: 0.45 + idx * 0.14,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.hero-stats',
+              start: 'top 95%',
+              once: true
+            }
+          }
+        )
+      })
+    })
+  }
+
+  function playHeroEntrance() {
+    if (heroEntranceTl) {
+      heroEntranceTl.play(0)
+    }
+    ambientFloats.forEach((tween) => tween.play(0))
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      initStatReels()
+    }
+    ScrollTrigger.refresh()
+  }
 
   function getExperienceScrollAmount() {
     if (!experienceTrackRef.value || !experienceViewportRef.value) return 0
@@ -42,6 +85,9 @@ export function usePortfolioAnimations({
       gsapCtx.revert()
       gsapCtx = null
     }
+    heroEntranceTl = null
+    ambientFloats = []
+    statReelsInitialized = false
     if (!pageRef.value || !experienceSectionRef.value || !experienceTrackRef.value) return
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -59,7 +105,11 @@ export function usePortfolioAnimations({
       // 1. Hero & Header Entrance Choreography
       if (!prefersReducedMotion) {
         gsap.set(['.contact-btn', '.skill-icon-slot'], { transition: 'none' })
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+        const heroTl = gsap.timeline({
+          paused: !isReady.value,
+          defaults: { ease: 'power3.out' }
+        })
+        heroEntranceTl = heroTl
 
         heroTl
           .from(
@@ -159,50 +209,31 @@ export function usePortfolioAnimations({
             0.24
           )
 
-        // Stat number 0-to-N vertical rolling reel
-        const statTracks = pageRef.value.querySelectorAll('.stat-reel-track')
-        statTracks.forEach((track, idx) => {
-          const target = Number(track.dataset.target) || 0
-          const total = target + 1
-          gsap.fromTo(
-            track,
-            { yPercent: 0 },
-            {
-              yPercent: -(target / total) * 100,
-              duration: idx === 0 ? 1.5 : 1.25,
-              delay: 0.45 + idx * 0.14,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: '.hero-stats',
-                start: 'top 95%',
-                once: true
-              }
-            }
-          )
-        })
-
         // Subtle ambient float for Hero decorative blobs
-        gsap.to('.portrait-blob-yellow', {
-          y: -10,
-          x: 6,
-          rotation: 2.5,
-          duration: 4.5,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          delay: 1.1
-        })
-
-        gsap.to('.portrait-blob-outline-wrap', {
-          y: 8,
-          x: -7,
-          rotation: -2,
-          duration: 5.5,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          delay: 1.3
-        })
+        ambientFloats = [
+          gsap.to('.portrait-blob-yellow', {
+            y: -10,
+            x: 6,
+            rotation: 2.5,
+            duration: 4.5,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            delay: 1.1,
+            paused: !isReady.value
+          }),
+          gsap.to('.portrait-blob-outline-wrap', {
+            y: 8,
+            x: -7,
+            rotation: -2,
+            duration: 5.5,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            delay: 1.3,
+            paused: !isReady.value
+          })
+        ]
 
         // 2. Skills Section Editorial Curtain Reveal
         // Each column unveils its icon, title, and description via crisp clip-path wipes.
@@ -374,8 +405,18 @@ export function usePortfolioAnimations({
       }
     }, pageRef.value)
 
+    if (!prefersReducedMotion && isReady.value) {
+      initStatReels()
+    }
+
     ScrollTrigger.refresh()
   }
+
+  watch(isReady, (ready) => {
+    if (ready) {
+      playHeroEntrance()
+    }
+  })
 
   function handleWindowLoad() {
     ScrollTrigger.refresh()
