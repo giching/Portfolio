@@ -260,7 +260,7 @@ onMounted(() => {
       )
 
       // 4. Smile draws in smoothly from left to right
-      .set(smilePathRef.value, { autoAlpha: 1 }, 1.14)
+      .set(smilePathRef.value, { autoAlpha: 1 }, 1.34)
       .to(
         smilePathRef.value,
         {
@@ -268,7 +268,7 @@ onMounted(() => {
           duration: 0.56,
           ease: 'power2.inOut'
         },
-        1.14
+        1.34
       )
 
       // 5. Right eye playful wink
@@ -280,7 +280,7 @@ onMounted(() => {
           ease: 'power2.in',
           svgOrigin: '0 0'
         },
-        1.78
+        1.98
       )
       .to(
         rightEyeScaleRef.value,
@@ -290,10 +290,10 @@ onMounted(() => {
           ease: 'power2.out',
           svgOrigin: '0 0'
         },
-        1.9
+        2.1
       )
 
-      // 6. Whole smiley face rotates 90deg clockwise into the C: brand mark
+      // 6. Whole smiley face rotates 90deg clockwise into the C: brand mark (+10 frames @ 30fps after wink)
       .to(
         faceRef.value,
         {
@@ -302,7 +302,7 @@ onMounted(() => {
           ease: 'back.out(1.45)',
           svgOrigin: FACE_PIVOT
         },
-        2.18
+        2.71
       )
 
       // 7. Brief beat holding the C: mark before exiting
