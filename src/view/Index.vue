@@ -85,6 +85,12 @@
                   class="portrait-photo"
                 />
               </div>
+              <div class="portrait-accent portrait-accent--left" aria-hidden="true">
+                <img :src="blobPortraitAccent1" alt="" />
+              </div>
+              <div class="portrait-accent portrait-accent--right" aria-hidden="true">
+                <img :src="blobPortraitAccent2" alt="" />
+              </div>
             </div>
           </div>
         </div>
@@ -406,6 +412,8 @@ import heroPortrait from '@/assets/img/figma/hero-portrait.webp'
 import blobHeroOutline from '@/assets/img/figma/blob-hero-outline.svg'
 import blobPortraitYellow from '@/assets/img/figma/blob-portrait-yellow.svg'
 import blobPortraitOutline from '@/assets/img/figma/blob-portrait-outline.svg'
+import blobPortraitAccent1 from '@/assets/img/figma/blob-portrait-accent-1.svg'
+import blobPortraitAccent2 from '@/assets/img/figma/blob-portrait-accent-2.svg'
 import maskPortrait from '@/assets/img/figma/mask-portrait.svg'
 import iconMail from '@/assets/img/figma/icon-mail.svg'
 import lineTimeline1 from '@/assets/img/figma/line-timeline-1.svg'

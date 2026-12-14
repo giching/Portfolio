@@ -213,6 +213,18 @@ export function usePortfolioAnimations({
             },
             0.24
           )
+          .from(
+            '.portrait-accent',
+            {
+              opacity: 0,
+              scale: 0.72,
+              duration: 0.75,
+              stagger: 0.12,
+              ease: 'back.out(1.4)',
+              clearProps: 'opacity,transform'
+            },
+            0.34
+          )
 
         // Subtle ambient float for Hero decorative blobs
         ambientFloats = [
@@ -236,6 +248,28 @@ export function usePortfolioAnimations({
             repeat: -1,
             yoyo: true,
             delay: 1.3,
+            paused: !isReady.value
+          }),
+          gsap.to('.portrait-accent--left', {
+            y: -7,
+            x: -4,
+            rotation: -4,
+            duration: 4.8,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            delay: 1.2,
+            paused: !isReady.value
+          }),
+          gsap.to('.portrait-accent--right', {
+            y: 6,
+            x: 5,
+            rotation: 4,
+            duration: 5.2,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            delay: 1.4,
             paused: !isReady.value
           })
         ]

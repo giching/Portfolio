@@ -11,14 +11,14 @@
         <!-- Left eye (drops first -> top dot of C:) -->
         <g ref="leftEyePosRef">
           <g ref="leftEyeScaleRef">
-            <circle cx="0" cy="0" r="27.587" fill="#b3577e" />
+            <circle cx="0" cy="0" r="27.587" fill="currentColor" />
           </g>
         </g>
 
         <!-- Right eye (drops second, winks -> bottom dot of C:) -->
         <g ref="rightEyePosRef">
           <g ref="rightEyeScaleRef">
-            <circle cx="0" cy="0" r="27.587" fill="#b3577e" />
+            <circle cx="0" cy="0" r="27.587" fill="currentColor" />
           </g>
         </g>
 
@@ -28,7 +28,7 @@
             ref="smilePathRef"
             d="M211.525,213.879C199.782,240.749,197.647,274.293,224.722,292.64C248.47,308.716,283.866,307.984,307.873,292.857C335.896,275.183,336.012,242.711,322.374,215.584"
             fill="none"
-            stroke="#b3577e"
+            stroke="currentColor"
             stroke-width="35"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -337,6 +337,7 @@ onUnmounted(() => {
 .preloader-svg {
   width: min(74vw, 58vh, 520px);
   height: min(74vw, 58vh, 520px);
+  color: $primary-color;
   overflow: visible;
   visibility: hidden;
   will-change: transform, opacity;

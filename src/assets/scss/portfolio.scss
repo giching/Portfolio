@@ -109,7 +109,7 @@
   font-weight: 400;
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1.24;
-  color: $primary-color;
+  color: $text-color-dark;
   display: flex;
   flex-direction: column;
 
@@ -394,6 +394,41 @@
   height: 104.44%;
   max-width: none;
   display: block;
+}
+
+.portrait-accent {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  img {
+    display: block;
+    max-width: none;
+  }
+
+  &--left {
+    left: 41.7px;
+    top: 97.03px;
+    width: 81.072px;
+    height: 86.93px;
+
+    img {
+      transform: rotate(-56.7deg) scaleY(-1);
+    }
+  }
+
+  &--right {
+    left: 415px;
+    top: 364px;
+    width: 75.552px;
+    height: 75.552px;
+
+    img {
+      transform: rotate(135deg) scaleY(-1);
+    }
+  }
 }
 
 /* ==========================================
@@ -1356,7 +1391,7 @@
   transition: background-color 0.2s ease;
 
   &:hover {
-    background-color: #f0e4ea;
+    background-color: #fbeaea;
     color: $primary-color;
   }
 
